@@ -17,7 +17,7 @@ For automatic discovery in a client that accepts skill roots, select the checkou
 
 ## Close an engineering task
 
-Use [feature-closeout](skills/feature-closeout/SKILL.md) to finish the agreed task. Supply its requirements and the baseline and target when known. The agent checks the implementation, repairs confirmed gaps within its authority and rechecks the affected behavior. For substantial changes, a local visual report explains the final behavior, architecture, decisions, repairs and remaining gaps. Small changes can be handed off directly in the response. Request a read-only assessment when the implementation must remain untouched.
+Use [feature-closeout](skills/feature-closeout/SKILL.md) to finish the agreed task. Supply its requirements and the baseline and target when known. The agent repairs confirmed gaps within its authority and rechecks until the agreed handoff is `PREPARED`. It then delivers a local visual report for substantial changes, including the architecture, repairs and final verification. Small changes can be handed off in chat. If further progress needs a decision, evidence or authority, the agent sends a short `BLOCKED` update and resumes once the blocker is resolved. Request a read-only assessment when the implementation must remain untouched.
 
 ## Set up manual visual review
 
