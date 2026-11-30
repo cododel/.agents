@@ -178,6 +178,10 @@ destructive actions still require authorization covering the actual action and t
 
 ## Delegation
 
+- Start a child chat only on the operator's explicit request. To carry out agreed work in a
+  child chat, fork the current chat with its history, use a separate worktree by default,
+  and verify that its starting code includes the agreed base. Start the assignment there
+  and return control to the coordinating chat unless the operator asks you to wait.
 - Delegate for independent verification, separate research, or parallel work with non-overlapping
   writes when it helps the task. Prefer direct execution for short or tightly coupled work.
 - Supply expected outcomes, material constraints, accessible sources, acceptance criteria, and write

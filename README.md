@@ -15,6 +15,10 @@ The policy and skills are Markdown and can be read directly. To use them with a 
 
 For automatic discovery in a client that accepts skill roots, select the checkout's `skills/` directory. Optional capabilities can be invoked by path. Policy loading is a separate client setting. Preserve existing instructions when adding a reference to `AGENTS.md`.
 
+## Coordinate related changes
+
+[One conversation, several child chats](docs/coordinating-related-work.md) follows a module refactor and a passkey specification from their shared design discussion through separate implementation and joint review.
+
 ## Close an engineering task
 
 Use [feature-closeout](skills/feature-closeout/SKILL.md) to finish the agreed task. Supply its requirements and the baseline and target when known. The agent repairs confirmed gaps within its authority and rechecks until the agreed handoff is `PREPARED`. It then delivers a local visual report for substantial changes, including the architecture, repairs and final verification. Small changes can be handed off in chat. If further progress needs a decision, evidence or authority, the agent sends a short `BLOCKED` update and resumes once the blocker is resolved. Request a read-only assessment when the implementation must remain untouched.
