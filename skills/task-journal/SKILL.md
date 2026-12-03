@@ -1,6 +1,6 @@
 ---
 name: task-journal
-description: "Preserve the current agreed task separately from working state when agreed acceptance is split across decisions, when pausing or handing off would lose material context, or when the operator requests a record."
+description: "Journal on request, when acceptance spans decisions without a complete current source, or before losing material context needed to resume unfinished work. Keep the agreed task separate from execution state."
 ---
 
 # Task Journal

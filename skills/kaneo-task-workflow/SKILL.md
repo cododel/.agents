@@ -1,6 +1,6 @@
 ---
 name: kaneo-task-workflow
-description: "Manage work through Kaneo MCP only when Kaneo is explicitly named or project instructions declare it. Resolve scope before reads or writes; do not infer Kaneo from generic task/Issue wording or mirror Markdown Issues."
+description: "Kaneo MCP only for an explicit current mention, verified reference or applicable project routing. Resolve scope before reads or writes. Generic Issue wording is insufficient. Do not mirror records automatically."
 ---
 
 # Kaneo Task Workflow
