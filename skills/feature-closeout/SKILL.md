@@ -1,6 +1,6 @@
 ---
 name: feature-closeout
-description: "Bring an implementation to an evidenced local handoff when closeout is requested or material completion uncertainty remains. Reconstruct behavior and architecture, resolve authorized defects, and explain the verified result to the operator."
+description: "Requested closeout or material uncertainty about completion. Verify the agreed handoff, repair authorized gaps and explain the result. Respect read-only requests."
 ---
 
 # Feature Closeout

@@ -1,6 +1,6 @@
 ---
 name: feature-brief
-description: "Resolve material feature requirements or architecture forks through repository-grounded discussion, using a structured planning surface when available; optionally record the agreed task. Not for an ordinary implementation plan or a clear request, regardless of size."
+description: "Resolve material product or architecture choices through repository-grounded discussion. Skip interviews for clear requests of any size and routine implementation plans."
 ---
 
 # Feature Brief

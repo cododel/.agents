@@ -1,6 +1,6 @@
 ---
 name: contract-auditor
-description: "Read-only audit of an implementation or change-set against living contracts or explicit production-readiness criteria. Use for strict contract compliance, rollout verdicts, or named-risk closure; not contract/ADR authoring or maintainability-only review."
+description: "Read-only contract or rollout audit. Check implementations and changes against living contracts, production-readiness criteria or named risks. Excludes authoring and maintainability-only reviews."
 ---
 
 # Contract Auditor

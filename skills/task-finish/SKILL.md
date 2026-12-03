@@ -1,6 +1,6 @@
 ---
 name: task-finish
-description: "Complete the current implementation task, verify readiness, and integrate its linked worktree into the base branch without push. Use for an explicitly requested full finish-and-integrate cycle; not closeout-only or an ordinary one-way merge."
+description: "Explicit local integration and closeout only. Verify readiness and integrate the linked worktree into its base without push. Excludes closeout alone and ordinary one-way merges."
 ---
 
 # Task Finish
@@ -14,9 +14,10 @@ request executing the workflow when merely creating, editing or discussing this 
    Establish the route's linked-worktree gate, targets and ownership before repairs or
    integration. Preserve its blockers and authority boundaries; do not substitute a
    primary-checkout workflow or guess an unresolved base branch.
-2. Run [feature-closeout](../feature-closeout/SKILL.md) for the
-   agreed task. Continue to integration only when it is `PREPARED` for the local
-   handoff. The frozen final audit requires a separate explicit request.
+2. Run [feature-closeout](../feature-closeout/SKILL.md) for the agreed task.
+   Proceed to step 3 only after `PREPARED` for the local handoff. If authorization, targets
+   and prerequisites still hold, continue without waiting for a new request.
+   The frozen final audit requires a separate explicit request.
 3. Execute the Worktree integration route in its prescribed order, including its
    task-owned commits, synchronization and verification. Reuse still-valid closeout
    evidence under the owning procedures.
