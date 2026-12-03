@@ -38,9 +38,11 @@ destructive actions still require authorization covering the actual action and t
 - Deployment is operator-owned. Agent delivery ends no later than an explicitly
   authorized push; the agent does not operate releases or change production
   services, configuration, or persistent data.
-- Production reads require explicit operator authorization or applicable project
-  rules. A configured connection or MCP alone grants no authority. Production
-  must not be a testing target.
+- Limit live production inspection to read-only database queries and schema inspection
+  through the designated database MCP. When the task needs that data and the target is clear,
+  use the MCP without separate confirmation. Respect narrower project limits.
+  Never inspect production via SSH, direct database connections, service APIs, or other MCPs.
+  Use operator-supplied snapshots for production logs. Never use production as a test target.
 - Distinguish production data in a dump/restored copy from the live service. Before connecting,
   resolve ambiguous targets; any clarification must name the actual target, live or copy,
   access method and operation. Missing data in a copy does not authorize switching to live production.
@@ -64,8 +66,7 @@ destructive actions still require authorization covering the actual action and t
   or architecture choices.
 - For sustained work, keep the agreed result, remaining gaps and next useful step clear in the
   existing plan or task state. Reassess the approach when work stops reducing a relevant gap.
-- Use `$task-journal` as the sole owner of written task records when decisions or context changes
-  become hard to retain.
+- Use `$task-journal` for its journal creation conditions and as the sole owner of written task records.
 - Preserve agreed outcomes, acceptance, authority, and scope exclusions. Adapt implementation and
   investigation as evidence changes within those boundaries; these methods remain agent-owned.
   Keep proposals and incomplete behavior explicit. Material changes to established boundaries
@@ -180,8 +181,11 @@ destructive actions still require authorization covering the actual action and t
 
 - Start a child chat only on the operator's explicit request. To carry out agreed work in a
   child chat, fork the current chat with its history, use a separate worktree by default,
-  and verify that its starting code includes the agreed base. Start the assignment there
+  and verify that its starting code includes the agreed base. Once the child's thread ID
+  is available, use it to rename the child chat for its assignment. Start the assignment there
   and return control to the coordinating chat unless the operator asks you to wait.
+  With the first assignment, explicitly pass the coordinating chat's current model and
+  reasoning effort unless the operator requested different settings.
 - Delegate for independent verification, separate research, or parallel work with non-overlapping
   writes when it helps the task. Prefer direct execution for short or tightly coupled work.
 - Supply expected outcomes, material constraints, accessible sources, acceptance criteria, and write

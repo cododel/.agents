@@ -28,8 +28,8 @@ external writes require authority covering those actions.
 
 ## Record and continue
 
-When requirements, decisions, or handoffs become hard to retain, or a record is requested, use
-[$task-journal](../task-journal/SKILL.md) directly. It owns the shared `task.md`, templates, storage,
+Follow the [journal creation conditions](../task-journal/SKILL.md#when-to-start-a-journal) in
+`$task-journal`. It owns the shared `task.md`, templates, storage,
 confirmed changes, and separate execution state. No separate default brief is needed; a requested
 export is a deliverable rather than another maintained task owner.
 
