@@ -1,6 +1,6 @@
 ---
 name: task-journal
-description: "Preserve the current agreed task separately from working state when requirements, decisions, phases, or context switches are hard to retain. Use adaptively, including medium tasks; skip atomic work."
+description: "Preserve the current agreed task separately from working state when agreed acceptance is split across decisions, when pausing or handing off would lose material context, or when the operator requests a record."
 ---
 
 # Task Journal
@@ -8,12 +8,21 @@ description: "Preserve the current agreed task separately from working state whe
 Own the storage and maintenance procedure for one task's working memory. The records preserve the
 current agreed target across context changes; they are not product contracts or new authorization.
 
-## When records help
+## When to start a journal
 
-Create records when decisions, requirements, phases, handoffs, or interruptions make intent hard to
-retain, or when requested. Start midway if complexity grows. A medium task may benefit; a long task
-label alone does not require ceremony. Skip atomic, easily restated changes. Subtasks do not get their
-own pairs automatically.
+Create the journal on operator request. Otherwise, start one without asking as soon as either
+condition applies. Update the existing journal if the task already has one.
+
+- **Acceptance is split across decisions.** Establishing what counts as complete requires combining
+  the original request with later operator decisions, and no single current source captures the
+  agreed result in full. Record it when the decision is made, even just before final verification.
+  A complete replacement request already supplies that source.
+- **A pause, handoff, or expected context loss would interrupt unfinished work.** Before the
+  interruption, record any material decision, verification result, or open question needed to
+  resume that cannot be recovered from the task description, current changes, and existing plan.
+
+Briefing, duration, and counts of messages, files, steps, or subtasks do not trigger a journal on
+their own.
 
 ## Location and ownership
 
