@@ -1,25 +1,35 @@
 # One conversation, several child chats
 
-A feature often grows while its next version is still being discussed. An account checker, for example, may already rely on proxies, authorization and stored sessions. Adding passkey support raises two questions that can progress together. Where should the existing account module end? What should someone using a passkey be able to do?
+The coordinating chat holds the product discussion and roadmap. Each child chat implements an agreed stage while the operator and coordinator discuss the next one. The operator can visit either chat. Detailed investigations and execution history stay with the executor. Findings affecting decisions or acceptance return to the coordinator.
 
-The coordinating chat holds the conversation about the direction of the product. A child chat takes an agreed piece of work through implementation. The operator can visit either chat. Detailed code searches, failed attempts and test output stay available where the work happened. The coordinator brings back the findings that affect a decision or establish whether the change works.
+## Refine and launch stages
 
-## From discussion to a working branch
+The operator states the compound task. The coordinator investigates the project and uses [feature brief](../skills/feature-brief/SKILL.md) for unresolved material requirements or architectural choices. The roadmap identifies independent stages, dependencies and shared decisions that could require rework. Refine the nearest stages first and adapt the remaining roadmap as evidence changes within the agreed objective.
 
-Suppose the operator says, “Start the account-module refactor in a child chat. Keep the checker working through its current entry point. We'll draft the passkey spec here.” That instruction identifies a result, a behavior to preserve and a reason to keep the main chat available. The child inherits the discussion up to that point, including the alternatives considered. Its assignment tells it which of those ideas the operator actually wants implemented.
+Under the [delegation mandate](../AGENTS.md#delegation), an approved assignment starts when its dependencies permit execution. The coordinator prepares it from the current agreement, clarifying superseded alternatives and open questions where the inherited history could be misread. Forking and workspace preparation follow Delegation and [Git operations](../skills/git-operations/SKILL.md).
 
-A worktree isolates the edits. The inherited chat and the starting code are separate: a decision can be present in the conversation while an uncommitted change it depends on exists only in the original checkout. Checking the base before editing catches that discrepancy. The operator can then keep discussing passkey behavior while the child follows the checker through the existing code.
+A dependent stage can be discussed before its prerequisite is implemented. Verify the required code is present before dependent execution. The fork inherits discussion, while necessary uncommitted changes may still exist only in the original checkout. Worktrees isolate edits and may share databases, ports and other runtime resources.
 
-## When the two conversations diverge
+## Share findings and decisions
 
-The operator might open the child chat and agree that the checker should retain ownership of session renewal. If the passkey spec assumes the new module owns renewal, the coordinator needs that decision and where it was made. Conversely, if a new requirement in the main chat changes the refactor, the child needs the update before continuing the affected work. Ordinary implementation details can stay local. Later messages in either conversation are outside the history inherited at the fork.
+Research into session renewal, for example, may inform both an account-module refactor and a passkey specification. Findings can be shared before the operator chooses ownership of renewal. Implementation independent of that choice continues while dependent actions wait.
 
-An existing task journal gives both chats a reference point. The coordinator supplies its resolved paths and maintains the shared records. A Git-ignored journal in one checkout is not copied into a new worktree by Git. A child with a distinct task can keep its own journal when the usual criteria apply. The [task journal skill](../skills/task-journal/SKILL.md) owns those criteria and the handoff procedure.
+Children can report results, checks and blockers directly to the coordinator. Decisions outside the agreed implementation freedom go directly to the operator. Subsequent discussions are outside the history inherited at the fork, so the chat receiving a decision or finding affecting other stages reports it and its source. The coordinator checks it against the current agreement, preserves its status as fact, hypothesis, recommendation or operator decision, and forwards it to affected executors.
 
-## Accept the refactor, then revisit the design
+A finding conflicting with the assignment remains available as evidence. Its proposed consequences await the operator's decision. Track an already-raised question instead of asking it again. Update affected assignments from agreed decisions.
 
-At review, the coordinator inspects the actual diff and the evidence for the original checker scenario. The next question is concrete: can the proposed passkey flow use the interface the refactor actually produced? This is a good point to revise a draft spec. Once the operator asks to start the next assignments, independent children can work in parallel from the accepted code revision. If both depend on an unsettled interface, settling it first avoids implementing two different assumptions.
+## Keep work resumable
 
-For a bounded lookup, a subagent with a short question may already have everything it needs. A child chat earns its place when inherited decisions matter, the operator wants to steer the implementation directly, or the main conversation has useful work to continue. In a pilot, watch how often the operator has to repeat a decision and how much implementation history the coordinator must reconstruct at review. Those observations tell you whether the split is helping.
+Communication uses the authorization passed with the assignment. If delivery is unavailable, identify the undelivered report to the operator. On resumption or a progress-refresh request, the coordinator reconciles relevant child-chat results with the roadmap and repository. Background results become visible through delivered events or an explicit check.
 
-The [delegation rule](../AGENTS.md#delegation) governs starting child chats. The [Git operations skill](../skills/git-operations/SKILL.md) covers worktree preparation and integration.
+Use an existing plan and [task journal](../skills/task-journal/SKILL.md) under that skill's creation conditions. The coordinator owns shared records and supplies their resolved paths. Git-ignored records stay in their original checkout. A distinct child task may keep its own journal under the same conditions.
+
+## Accept and integrate results
+
+The coordinator reviews the diff and evidence against the assignment and returns confirmed in-scope defects for repair, normally to the original executor. The operator may accept a stage directly. Acceptance applies to the reviewed state and agreed assignment. After changes, reassess only affected conclusions.
+
+Distinguish finished implementation, acceptance and verified integration. An accepted result may still exist only in its branch. One explicit authorization for local integration into a specified task branch covers accepted stages throughout the task. Git operations owns the merge procedure. [Testing evidence](../skills/testing-evidence/SKILL.md) governs affected verification and evidence reuse.
+
+At the overall handoff, check the combined result against the original task and subsequent operator decisions. Use [feature closeout](../skills/feature-closeout/SKILL.md) when requested or when material completion uncertainty remains. Its separate-context requirements govern independent review. Knowledge of the assignment helps the coordinator assess intent.
+
+For bounded lookups or independent checks, a subagent may suffice. A child chat is useful when inherited decisions, direct operator interaction or continued discussion in the main chat matter.

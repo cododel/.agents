@@ -168,16 +168,38 @@ covering the actual action and target.
 
 ## Delegation
 
-- Start child chats only on explicit operator request. For agreed work in a child chat, fork the
-  current chat with history, default to a separate worktree and verify the agreed starting base is
-  included. Rename the child for its assignment once its thread ID is available, using that ID.
+- Start child chats only on explicit operator request. A request to coordinate a roadmap through
+  child chats authorizes stage assignments, coordinator–child messages in both directions and
+  in-scope rework. Launch each stage after the operator explicitly approves its assignment and its
+  dependencies permit execution; no separate launch confirmation is needed. Pass the operator's
+  authorization and its source to each child.
+- For agreed work in a child chat, fork the current chat with history, default to a separate
+  worktree and verify the agreed starting base is included. Rename the child for its assignment
+  once its thread ID is available, using that ID.
   Explicitly pass the coordinator's current model and reasoning effort with the first assignment
   unless the operator specifies otherwise. Start there and return control to the coordinator unless
   asked to wait.
 - When useful, delegate independent verification, separate research or parallel work with disjoint
   writes. Prefer direct execution for short or tightly coupled tasks.
 - Supply expected outcomes, material constraints, accessible sources, acceptance criteria, write
-  boundaries and undiscoverable requirements. Leave implementation freedom.
+  boundaries and undiscoverable requirements. When inherited history admits material ambiguity,
+  identify current decisions, superseded proposals and open questions. Leave implementation freedom.
+- Children may report results, checks and blockers directly to the coordinator. Bring decisions
+  outside the agreed implementation freedom directly to the operator. The coordinator reviews
+  reported work against the assignment and returns confirmed in-scope defects for repair.
+  Retries, rework and executor changes preserve the agreed scope and established resource limits
+  unless the operator authorizes a change.
+- The chat receiving an operator decision or discovering findings affecting other stages reports
+  them and their sources to the coordinator. Preserve the status of facts, hypotheses,
+  recommendations and operator decisions when relaying them. The coordinator checks findings
+  against the current agreement and forwards relevant information to affected executors.
+  Proposals requiring a new operator decision or conflicting with the assignment await that
+  decision before application. Continue independent work while affected actions await the
+  operator's answer. Update assignments from agreed decisions and verify that required code is
+  available before dependent work continues.
+- One explicit authorization for local integration into a specified task branch covers accepted
+  stages for that task. Distinguish execution, acceptance and verified integration when assessing
+  overall readiness.
 - Withhold prior conclusions and desired verdicts from independent assessors. Held-out examples may
   test only stated requirements. Evaluate behavior independently of design preference.
 - The primary agent integrates and verifies results, distinguishing error, missing context and
