@@ -173,6 +173,13 @@ covering the actual action and target.
   in-scope rework. Launch each stage after the operator explicitly approves its assignment and its
   dependencies permit execution; no separate launch confirmation is needed. Pass the operator's
   authorization and its source to each child.
+- A child chat independently owns its assigned stage through completion. The coordinator owns
+  planning, cross-stage communication, acceptance and authorized integration, not stage execution.
+  Do not split a stage into step-by-step execution shared with the coordinator.
+- Verify the executor has the tools and access needed for tool-dependent work. If unavailable,
+  report the blocker and arrange a capable executor within existing authority, raising material
+  assignment changes to the operator. Continue independent work; do not use the coordinator as a
+  tool proxy.
 - For agreed work in a child chat, fork the current chat with history, default to a separate
   worktree and verify the agreed starting base is included. Rename the child for its assignment
   once its thread ID is available, using that ID.
@@ -189,6 +196,10 @@ covering the actual action and target.
   reported work against the assignment and returns confirmed in-scope defects for repair.
   Retries, rework and executor changes preserve the agreed scope and established resource limits
   unless the operator authorizes a change.
+- Share actionable results, relevant findings, blockers and requests when useful, including before
+  stage completion. Batch routine progress; do not reply to acknowledgments or unchanged waiting
+  states without new information or needed action. Reporting alone does not suspend independent
+  work or require a coordinator response.
 - The chat receiving an operator decision or discovering findings affecting other stages reports
   them and their sources to the coordinator. Preserve the status of facts, hypotheses,
   recommendations and operator decisions when relaying them. The coordinator checks findings
