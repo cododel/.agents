@@ -1,6 +1,6 @@
 # One conversation, several child chats
 
-The coordinating chat holds the product discussion and roadmap. Each child chat implements an agreed stage while the operator and coordinator discuss the next one. The operator can visit either chat. Detailed investigations and execution history stay with the executor. Findings affecting decisions or acceptance return to the coordinator.
+The coordinating chat holds the product discussion and roadmap. Each child chat independently completes an agreed stage while the operator and coordinator discuss the next one. The operator can visit either chat. Detailed investigations and execution history stay with the executor. Findings affecting decisions or acceptance return to the coordinator.
 
 ## Refine and launch stages
 
@@ -9,6 +9,8 @@ The operator states the compound task. The coordinator investigates the project 
 Under the [delegation mandate](../AGENTS.md#delegation), an approved assignment starts when its dependencies permit execution. The coordinator prepares it from the current agreement, clarifying superseded alternatives and open questions where the inherited history could be misread. Forking and workspace preparation follow Delegation and [Git operations](../skills/git-operations/SKILL.md).
 
 A dependent stage can be discussed before its prerequisite is implemented. Verify the required code is present before dependent execution. The fork inherits discussion, while necessary uncommitted changes may still exist only in the original checkout. Worktrees isolate edits and may share databases, ports and other runtime resources.
+
+For example, UI acceptance needs an executor with working browser access. Having the coordinator click through the UI while a child checks each result turns a stage into tightly coupled shared execution. Resolve the executor's capability blocker under Delegation instead; acceptance and integration remain coordinator responsibilities.
 
 ## Share findings and decisions
 
