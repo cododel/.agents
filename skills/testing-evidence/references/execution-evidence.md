@@ -13,6 +13,11 @@ project policy or affected risk, not an automatic checkpoint ritual. Required pr
 required; disclose unavailable parts rather than substitute narrower evidence. An iteration alone does not
 require a full suite, mutation campaign or fresh infrastructure.
 
+Before handing off changes, inspect which CI configurations exercise the changed code and added or
+modified tests, including backend overrides applied by test helpers. Run suitable checks for materially
+different conditions within execution limits; report unavailable variants as not-run. A successful
+default-configuration run does not establish success in the other configurations.
+
 A progress response, automatic continuation or context boundary does not by itself create a new full
 suite obligation. For long work, identify the integration/handoff boundaries required by the project
 profile. If its timing is materially ambiguous, resolve that before the dependent handoff; do not

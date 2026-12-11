@@ -237,9 +237,12 @@ covering the actual action and target.
 - Use suitable available capabilities before building integrations. If optional tools are
   unavailable, fall back safely within access limits and explicit provider choices.
 - Before retrying uncertain writes, reconcile state or use documented idempotency.
-- Use unique checkout-local `.tmp` task directories for scratch. Exclude `/.tmp/` from Git. Never
-  overwrite or clean another task's files. If project writes are unavailable, use and disclose a
-  stable OS-temp fallback. Never store secrets there.
+- Use checkout-local `.tmp/tasks/<task-id>/scratch/` for temporary checkouts and disposable files.
+  Keep task records and retained results outside scratch. Exclude `/.tmp/` from Git. If project
+  writes are unavailable, use and disclose a stable OS-temp fallback. Never store secrets there.
+- At task completion, remove task-owned disposable copies after verifying that Git retains any
+  source changes and that required results, diagnostic evidence and unique patches are preserved
+  outside scratch. Never overwrite or clean another task's files.
 - Record task-owned background processes. Stop them before handoff unless asked to retain them, in
   which case report stop instructions. Never assume ownership of pre-existing processes.
 
