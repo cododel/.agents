@@ -20,6 +20,9 @@ A second pass after the work looks done. Its job is to find what the implementat
    - missing permission checks, and private data in links, logs or another user's session;
    - other languages, clients and existing users affected by the change.
 
+   Then it goes the other way: every change in the diff must trace back to an agreed point or be a necessary
+   part of one. It also checks that nearby behavior that worked before still works.
+
    If the same diff already had an independent review, reuse it and cover only the gaps. If subagents are
    unavailable, do this pass yourself and say so.
 4. **Fix and recheck.** Reproduce each finding, fix what is confirmed and within the agreement, then rerun

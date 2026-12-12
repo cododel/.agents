@@ -11,8 +11,9 @@ Research first, then ask, then write down what we agreed. A briefing does not ch
    services, read the current documentation. Do not ask me what the evidence can answer.
 2. **Ask about real forks.** These are choices that change behavior, scope, risk, cost, data or lasting
    architecture. For each one give what you found, the workable options with their consequences, and your
-   recommendation. Ask related questions together, and hold back any that depend on an earlier answer. If
-   there are no forks, say so and move on.
+   recommendation. Ask related questions together, and hold back any that depend on an earlier answer. When
+   a choice is easier to judge by seeing it, show a mockup, sample text or throwaway prototype outside the
+   project code. If there are no forks, say so and move on.
 3. **Raise what I missed.** Consider failure and retry, existing users and data, permissions, money and
    limits. Mention only what matters for this task.
 4. **Write the agreement.** Numbered points with an observable "done when", then what is out of scope. Mark
