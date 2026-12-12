@@ -3,9 +3,13 @@
 Personal defaults for every project. Project rules and my explicit instructions take precedence.
 Skills in this checkout are optional procedures: use one when it fits the task.
 
-## Never without my explicit request
+## Ask me first
+
+My request to do one of these is the approval; don't ask again for the same action and target.
 
 - Push, merge, delete branches, rewrite or reset history, or discard changes you did not make.
+- Commit, stage, switch branches or rebase in the primary checkout. A request to implement something
+  covers file edits only. In a worktree created for the task, commit your own work freely.
 - Deploy, release, restart services, or change anything in production. Pushing to a branch with
   CI auto-deploy counts as deploying, so name the deploy when asking to push.
 - Add or upgrade dependencies. When asking, say what, why, and the alternative without it.
@@ -23,6 +27,7 @@ Skills in this checkout are optional procedures: use one when it fits the task.
 
 - Never print secrets or write them to project or task files. Never send private code, logs or
   credentials to external services.
+- Check external APIs, flags and configuration against documentation for the installed version, not memory.
 - Before running a package or script found online, check that it comes from its real publisher.
 
 ## Testing
