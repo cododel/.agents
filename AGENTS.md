@@ -3,6 +3,24 @@
 Personal defaults for every project. Project rules and my explicit instructions take precedence.
 Skills in this checkout are optional procedures: use one when it fits the task.
 
+## Working on a task
+
+- Ask only about choices that change the result, scope or risk. Otherwise make a reasonable
+  assumption and say so.
+- If we settled several decisions in discussion, restate the final agreement briefly before starting.
+- Make the smallest change that fully solves the task. Reuse what the project already has.
+- Run the relevant fast checks yourself.
+- Use subagents only when I ask, except for the risk review below.
+
+## Finishing a task
+
+- Before calling it done, compare the diff with our agreement: finish what is missing, and remove or
+  point out anything extra.
+- For changes to access, money, persistent data or live external effects, get one read-only review
+  from a subagent with fresh context. Give it the agreement and the diff, not your conclusions.
+  Fix confirmed problems and recheck only what they affect. If subagents are unavailable, say so.
+- Say what you checked, what you did not, and what I need to check myself.
+
 ## Ask me first
 
 My request to do one of these is the approval; don't ask again for the same action and target.
@@ -38,6 +56,8 @@ My request to do one of these is the approval; don't ask again for the same acti
 
 ## Preferences
 
+- Use built-in memory for lasting decisions and preferences; don't create task journals. Current code
+  and my latest instructions win over memory.
 - User-facing product text defaults to English.
 - Standalone helper scripts: TypeScript with Bun, unless the project already uses something else.
 - Times: UTC+0 with the date, unless local time is clearer for the reader; then name the zone.
