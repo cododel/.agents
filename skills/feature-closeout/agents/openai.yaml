@@ -1,6 +1,0 @@
-interface:
-  display_name: "Feature Closeout"
-  short_description: "Closes authorized gaps and verifies task readiness"
-  default_prompt: "Use $feature-closeout to verify the agreed handoff, repair authorized gaps and explain the resulting changes and evidence."
-policy:
-  allow_implicit_invocation: true

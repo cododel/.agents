@@ -1,37 +1,30 @@
 ---
 name: contract-writer
-description: "Create or update lightweight living contracts for non-obvious stable behavior and ownership boundaries. Use when agreed guarantees change or a lasting obligation lacks a suitable owner; ask only when the contract would choose unresolved semantics."
+description: "Create or update a living contract: a short document of what a stable boundary guarantees now. Use when agreed guarantees change, or when a lasting obligation has no documented owner. Not for plans, decision history or describing existing code."
 ---
 
 # Contract Writer
 
-Maintain one normative owner for established lasting guarantees. Discovery/impact requests are
-read-only. An explicit authoring request or authorized behavior work covering confirmed guarantee
-changes permits scoped owner edits; merely finding a gap does not.
+A living contract states what a product, API, data, security or module boundary guarantees and owns now.
+It is edited in place. Why a path was chosen belongs in an [ADR](../adr/SKILL.md).
 
-## Modes
+## When to write
 
-| Intent/state | Mode | Authority |
-|:--|:--|:--|
-| Locate the current normative owner | discovery | read-only |
-| Classify proposed/implemented behavior | impact | read-only |
-| Align an established owner with confirmed guarantees in authorized behavior/authoring work | update | scoped local reversible work |
-| Establish a justified missing owner for confirmed guarantees in authorized work | create | scoped local reversible work |
-| Contract would decide unresolved behavior/scope/ownership | decision gate | stop affected authoring for operator |
+If a document, schema or API already owns the rule, update that. Create a new contract only when all four hold:
 
-Read `references/contract-spec.md` before classifying/writing. It owns the unchanged four-value test,
-normative ownership, content, language, and ADR relationship. Existing declared API/schema/docs may
-suffice; absence of a Markdown file or conventional folder is not a gap.
+1. The behavior or responsibility is lasting and agreed.
+2. Breaking it has concrete consequences for users, compatibility or correctness.
+3. Code and existing docs do not express it well enough.
+4. Nothing existing can own it.
 
-Use `references/workflow.md` for discovery, `unchanged | extend | conflict | missing` classification,
-authority, justified bootstrap, path/language, linking, and verification. Follow only the steps for the
-requested mode: discovery/impact does not load an output template or perform authoring. Use
-`../_shared/repository-discovery.md` when resolving documentation scope and
-`assets/contract-template.md` only when authoring in the fallback format.
+A missing file or folder is not a gap by itself. Never turn accidental behavior into a guarantee. If the
+text would decide an open question, such as which module owns something, ask me first.
 
-Confirmed guarantee changes update the existing owner without renewed confirmation. Pause affected
-authoring only when the document would choose unresolved semantics, scope, ownership, language, or
-canonical home. Never turn accidental implementation into a promise or rewrite Accepted ADR history.
+## How to write
 
-Report classification, the semantic owner change, decisive evidence/checks, enforcement gaps, and any
-real operator fork. Writing a contract does not prove implementation compliance.
+- Follow the project's location, language and format. Otherwise use `docs/UI_CONTRACT.md`,
+  `docs/ARCHITECTURE.md` or `docs/<AREA>_CONTRACT.md` with the [template](assets/contract-template.md).
+- One owner per rule; link to it from elsewhere. Use testable wording: "must", "must not", "when X, Y".
+- Leave out history, rejected options, progress and implementation steps.
+- Link both ways when an ADR exists: `Decision provenance` here, `Current contract` there.
+- Compare each changed rule with the code and report where the code does not comply yet.

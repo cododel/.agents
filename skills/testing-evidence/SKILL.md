@@ -1,23 +1,41 @@
 ---
 name: testing-evidence
-description: "Use for substantive test design or review, test-failure diagnosis, uncertain verification boundaries or evidence reuse, and money/access/persistence/lifecycle risks. Routine established checks alone do not require this skill. Project profiles supply commands and required gates."
+description: "Traps that make a green test prove nothing. Use when designing or reviewing tests for money, access, persistence, concurrency or lifecycle behavior, judging whether a test or an old green result proves a claim, or deciding whether to keep or delete tests. Not needed for running routine checks."
 ---
 
 # Testing Evidence
 
-Choose evidence for the claim: identify an independent expected result and the production boundary
-that must perform the behavior. RED must expose the intended gap, not collection, fixture or
-missing-service noise; reuse a trustworthy existing failure. General testing and authority policy
-comes from AGENTS.md; project instructions supply commands, isolation and required gates.
+Ask what realistic defect the test would catch, and whether production code or the test setup produces
+the asserted result.
 
-Read the relevant procedure before making the corresponding evidence decision:
+## False proof
 
-- [Test design](references/test-design.md): assertions and decisive setup/subject, independent
-  expectations, doubles, failure phases, duplicate protection and scoped test-value review.
-- [Execution evidence](references/execution-evidence.md): check selection, interpretation, incomplete
-  stages, result identity, reuse/invalidation and final evidence.
-- [Experiments](references/experiments.md): a temporary PoC/demo to resolve uncertainty, or a
-  controlled comparison of resource use. This is an option, not a mandatory implementation stage.
+- **The fake does the work.** If a payment callback fake sets `PAID`, the test does not prove production
+  performs that transition. The fake supplies input; production changes the state.
+- **The fake always picks the right row.** It cannot prove database locking, uniqueness or rollback. Use a
+  disposable real database or narrow the claim.
+- **The failure happens at the wrong moment.** Raising on method entry does not test a failed flush or
+  commit, or an acknowledgement lost after a successful commit. Fail at the phase in question.
+- **The raising stub is swallowed.** If production catches the exception, "must not be called" passes
+  anyway. Assert zero calls and add an allowed case that does call.
+- **The race never overlaps.** Reaching a barrier before the SQL does not prove lock contention.
+- **The expected value comes from the code under test.** Use independent arithmetic, an example or a spec.
+- **The removed validation goes unnoticed.** Another valid input does not protect a check; add an invalid one.
+- **Mocked arguments stand in for output.** For rendering or media, inspect the actual result.
 
-Use [repository-test-audit](../repository-test-audit/SKILL.md) for a requested repository/suite audit
-with inventory and global conclusions; an ordinary regression fix does not invoke that workflow.
+A red test counts only when it fails for the intended reason, not because of setup or a missing service.
+
+## Old and partial results
+
+- The same `HEAD` is not enough to reuse a green result. Dirty files, dependencies, configuration,
+  environment and test selection must match too, including `PYTEST_ADDOPTS`, markers and `-k`.
+- A command named "full" may run a subset. Check what was selected.
+- Report passed, failed, skipped and not run separately. Skipped is not passed.
+- If CI runs the changed code under another backend or configuration, run that variant or say it was not run.
+
+## Keeping and deleting tests
+
+Add a permanent test for a real risk, not because a file changed. Extend an existing case when it protects
+the same thing. Before deleting a test, name the one that still protects the guarantee, or show that the
+requirement was cancelled. Similar names, age and coverage numbers are not reasons. A review does not
+authorize deletion.

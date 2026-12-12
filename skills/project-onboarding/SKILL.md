@@ -1,15 +1,39 @@
 ---
 name: project-onboarding
-description: Research, prepare, or update project onboarding for a new developer or operator, including setup, environment variables, secrets, first successful run, and deployment handoff where relevant. Use for an end-to-end onboarding path or drift caused by project changes. Excludes employee onboarding and one-off setup troubleshooting.
+description: "Prepare or update a project's first-run path for a developer or operator: setup guide, environment variables, secrets and an interactive env helper. Use for onboarding from scratch or after setup changes. Not for employee onboarding or fixing one setup error."
 ---
 
 # Project Onboarding
 
-Identify the audience, entry point, and first useful outcome. A developer running a local smoke check and an operator installing a release may need different paths. Cover the requested audience and use the project's supported targets. If the request names an example from another project, carry over its useful workflow and verify all project-specific details independently.
+Lead with the shortest path from a clean checkout to one visible result. Trace commands and variables to
+the code that uses them; treat the existing guide as a claim to check. State which checkout and directory
+to use, what may stay blank, and what a blank value turns off. Update existing docs instead of adding
+parallel ones.
 
-- Read [Prepare onboarding](references/prepare.md) to research and build a path from a clean checkout or release.
-- Read [Maintain onboarding](references/maintain.md) to update an existing path after project changes or reconcile it with the current implementation.
+## Environment helper
 
-Use existing repository entry points and documentation owners. Make supporting changes such as an environment template or helper when they are in scope and reduce setup errors. Link to specialized guides from the first-run path. Keep the setup usable without access to a previous chat or an agent's working directory.
+When the project uses an env file and setup needs input, provide an interactive helper:
 
-Verify the intended path at the strongest available authorized boundary. Separate checks that actually ran from steps awaiting credentials, external access, or operator verification. Report the entry point, verified result, and remaining operator inputs. Preparing onboarding grants no authority to deploy or touch live services.
+- TypeScript with Bun and a named `package.json` script, unless the project uses another toolchain or Bun
+  would become an extra prerequisite.
+- It produces the complete environment for the chosen target. Ask for every required value, including IDs
+  and provider credentials. Show the choices and the default for fixed sets, and allow skipping optional
+  values when the result still works.
+- Hide secret input and validate it. Generate a separate secret for each role, in the format its consumer accepts.
+- Copy the finished, paste-ready configuration to the clipboard, confirm only after the copy succeeds, and
+  say exactly where to paste it.
+- Never put values in terminal output, logs or files. If the clipboard fails, show an error and stop. Use
+  another channel only if I ask.
+
+## Updating an existing setup
+
+- Cover both clean and existing installs: which keys to add, rename or remove, how to keep current secrets,
+  and whether a migration, restart or redeploy is needed.
+- A first-install secret generator must never rotate credentials during an upgrade.
+- Update the guide, env template, helper, CI and runbook examples that use the changed path together.
+
+## Check
+
+Run the documented steps from the stated directory with dummy values. For the helper, compare the copied
+keys with the template and real consumers, and test invalid input, skipping, cancellation and clipboard
+failure without touching my real clipboard. Say what ran and what is left for the operator. Do not deploy.
