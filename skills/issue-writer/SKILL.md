@@ -1,51 +1,40 @@
 ---
 name: issue-writer
-description: "Record or update repository-local deferred work on an operator request, or review an existing Issue for current relevance/completion and close completed Issues within explicit lifecycle scope. A linked TODO is optional; discovered debt alone does not authorize a record or sweep."
+description: "Record deferred work as a local Issue file in the repository, check whether an existing Issue is still relevant, or close it. Use only when I ask to record, postpone, review or close. Finding debt during other work calls for a brief mention, not a file."
 ---
 
 # Issue Writer
 
-Preserve evidence-backed independently resumable work without silently expanding the active task.
-Recording/deferral and lifecycle cleanup are separate operator intents; discovering debt alone permits
-a brief report, not an Issue, TODO, or sweep. Confirmed operator acceptance of a material limitation
-permits its concise decision record under AGENTS; reuse an appropriate existing owner.
+Follow the project's own list, folder and format when it has one. Otherwise use
+`docs/issues/YYYY-MM-DD-<english-slug>.md`. The date is when the Issue was opened and the name never changes.
 
-## Load the selected mode
+## Record
 
-| Intent | Mode | Reference |
-|:--|:--|:--|
-| Explicitly record/defer/park work, or confirm a material accepted limitation owned by an Issue | create/update | `references/create.md` |
-| Agent notices separate debt without a recording request | briefly report only | No file or TODO |
-| Check whether a selected existing Issue is still relevant or complete; review lifecycle candidates | review, read-only | `references/close.md` |
-| Explicitly close a completed Issue | close, retain source by default | `references/close.md` |
-| Operator instruction covers removal of completed Issue sources and its scope | cleanup/apply | `references/close.md` |
+Look for an existing Issue about the same outcome first. Write enough to resume without this chat: where,
+what should change, how to tell it is done, and the reason for postponing if I gave one.
 
-For an authorized recording or lifecycle request, resolve roots through
-`../_shared/repository-discovery.md`, read `references/conventions.md`, and load only the selected
-mode reference. Local conventions override fallbacks. Load `assets/deferred-template.md` only for
-fallback Issue authoring and `assets/issues-readme.md` only for authorized bootstrap; review/close
-never creates a missing Issues root.
+```markdown
+# {Outcome}
 
-## Essential boundaries
+**Status:** Open
+**Priority:** {Critical | High | Medium | Low}
+**Severity:** {same scale; only for defects and harmful limitations}
 
-An explicit operator deferral may remove work from the active scope; preserve the stated reason and
-resume conditions without inventing a technical-risk prerequisite. Use a short entry in an existing local list when it already owns ordinary deferred work.
-Reuse an unambiguous existing owner; label uncertain causes as hypotheses. A useful code TODO is optional within the recording
-request, explains why the risk remains, and never replaces the Issue's resumption evidence.
+{Where it applies, what should change, how to tell it is done.}
+```
 
-Review is read-only. Closure needs explicit lifecycle scope and evidence of completion; it retains
-the source unless an established local lifecycle makes deletion part of closure. Cleanup requires
-authorization covering removal. `references/close.md` owns these routes and uses
-[document deletion](../_shared/document-deletion.md) for every proposed deletion.
-Local lifecycle scope never implies remote tracker authority.
+- Status is `Open`, `Implementing` or `Closed`, and lives only in the body. Priority is urgency, severity
+  is harm; do not derive one from the other, and omit what is unknown.
+- File names and field values are English. The text follows the project's documentation language.
+- Separate symptoms from a suspected cause. Do not invent causes, paths or a reason for postponing.
+- A limitation I accepted stays `Open`. Record the decision and what would make us revisit it.
 
-When the requested record includes a bug report, use [bug-report](../bug-report/SKILL.md) for its
-content. Ordinary deferral records and lifecycle reviews do not require a full bug report.
-When the operator requests a rendered Markdown preview of an Issue, use
-[markdown-preview](../markdown-preview/SKILL.md).
+Then return to the active task without starting on the Issue.
 
-Load `../_shared/durable-documentation.md` before extracting/removing unique value. Keep decision
-history and current guarantees with their canonical owners under the relevant authoring gates.
+## Review and close
 
-Report the created/updated Issue, deferral reason, optional TODO, and material uncertainty; then resume
-the active task. For review/lifecycle work, report the selected method's actual conclusion, status, retention or deletion, and material gaps.
+- A relevance question is read-only. Check the current code and history. A renamed error string is not a
+  fix, and no recent occurrences is not proof of one. Say whether it is fixed here or in the deployed version.
+- Close only when the completion condition is verified, whatever the status field says. Keep the file.
+- Delete only when I ask. First check that nothing links to it, nothing unique is lost, and its current
+  text is committed. If the file has uncommitted changes, ask.

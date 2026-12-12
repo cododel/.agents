@@ -51,37 +51,7 @@ These are a cover example, not instructions to reuse its topic or document icon 
    the exact output is requested. Do not overwrite this package's approved reference while making
    an ordinary cover. Publication, commits and pushes retain their own authorization boundaries.
 
-## Evolution
+## Changing the style
 
-The maintained learning surface is this package's entrypoint, target-owned references and assets.
-Its evolution loop is embedded here; future cover generation does not require a meta-skill, wiki
-access or the originating chat.
-
-Finish the current cover first when operator feedback, a reproducible rendering problem or a new
-requested type reveals a gap. Distinguish a one-cover edit from a reusable style refinement, a
-technical defect and a new format. Keep only the minimum confirming instruction, scoped failure
-or accepted before/after example; do not capture whole conversations or unaccepted drafts.
-
-- **Technical repair:** reproduce the defect and verify the fix on the affected case, one different
-  headline and the approved baseline. Apply a narrow source repair only within existing write
-  authority; otherwise prepare a candidate outside active instructions.
-- **Style refinement or new type:** apply current-task direction to the requested cover. Prepare a
-  minimal candidate for the package, specifying scope, evidence, a case where it should not apply
-  and what stays invariant. Persist only after operator approval covering that rule/type. An explicit
-  instruction to save the exact refinement supplies it; do not ask again for the same authority.
-  Approval of one image alone does not make every incidental detail a permanent style rule.
-- **Evolution policy or permissions:** require an explicit external decision. This loop cannot
-  change its own evidence standard, write surface or approval requirements.
-
-For an approved new type, add a target-owned layout reference only when it has distinct reusable
-requirements; route to it from this entrypoint. Preserve the original cover type and its accepted
-reference unless explicitly superseded. Do not invent types in advance or create near-duplicate
-skills for aspect ratios. Unknown image acceptance and agent aesthetic preference are not evidence
-of a better brand rule.
-
-Before promoting a candidate, render the changed case and a new transfer example; check the old
-landscape baseline, short-copy budget, palette and separation of text from motif. Mechanical
-rendering proves layout properties, not subjective preference: obtain external assessment for the
-new design. Keep the exact diff/version or an authorized before-copy for a scoped undo. Disclose
-what was learned, what changed versus remains proposed, actual checks and limits. Revisit rules
-when contradicted; revise their owner instead of accumulating a diary or conflicting instructions.
+An edit to one cover stays with that cover. Change this skill or its approved reference only when I ask to
+save the rule or format. Render the new format first and keep the approved landscape example.

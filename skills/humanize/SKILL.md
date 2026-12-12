@@ -1,91 +1,34 @@
 ---
 name: humanize
-description: "Rewrite supplied prose to remove formulaic AI patterns while preserving facts, intent, tone, evidence, and required structure. Use for explicit humanize, de-AI, voice-matching, or synthetic-writing review requests; not for proofreading, translation, summarization, or inventing a new persona."
-metadata:
-  version: "2.6.0-adapted"
-  source: "https://github.com/blader/humanizer"
-  license: "MIT"
+description: "Rewrite supplied text to remove formulaic AI phrasing while keeping its facts, meaning and voice. Use for «убери AI-слоп», humanize, de-AI or voice-matching requests. Not for writing new copy or fixing only spelling."
 ---
 
 # Humanize
 
-Make supplied writing sound like a specific person addressing its real audience. Remove synthetic
-patterns without changing what the text claims or manufacturing personality that the source does not
-support.
+Make the smallest rewrite that fixes the problem. Return only the final text unless I ask what changed.
 
-## Trigger and mode
+## Keep
 
-Apply only when the request includes humanization, matching a supplied voice, or reviewing synthetic
-phrasing. Producing user-facing text, proofreading, translation, summarization, or fresh copy alone
-does not activate this skill.
+- Facts, numbers, names, quotes, sources, conditions, caveats and the degree of certainty.
+- Audience, genre, required structure, terminology, and the voice of the text or the sample I gave.
 
-Choose the mode from the request:
+Never invent experience, opinions, sources or details to sound human. Do not add slang or mess. If the text
+is vague because a fact is missing, leave it vague and point out the gap.
 
-- **Rewrite:** return a revised version of inline text.
-- **File edit:** edit only the named file or section when the request authorizes the change.
-- **Audit:** identify material synthetic patterns without rewriting unless asked.
-- **Voice match:** calibrate from writing that the operator identifies as the target voice.
+## Usual problems
 
-Do not require a voice sample. When none is supplied, preserve the source's apparent register and
-make the smallest rewrite that solves the stated problem.
+- Inflated importance: pivotal, testament, groundbreaking, seamless.
+- A conclusion or slogan placed before the facts that support it.
+- "Not just X, but Y", groups of three for rhythm, false "from X to Y" ranges.
+- Unnamed experts, and meaning attached through an "-ing" clause.
+- "Serves as" instead of "is"; a new synonym for the same thing in every sentence.
+- Announcements such as "let's dive in" or "at its core"; upbeat endings with no content.
+- A heading repeated by its first sentence; bold labels on every bullet; decorative emoji.
+- Every sentence the same length and shape; stacked hedges; leftover chatbot phrases.
 
-## Invariants
+These are signals, not banned words. A list, a passive or a dash is fine where it works. If a passage still
+sounds synthetic, say who did what, to what, and what changed, using only what the source contains.
 
-Preserve:
+Finally, compare with the original: no new claims, and no lost facts or caveats.
 
-- factual claims and their scope, names, numbers, quotations, attribution, citations, and confidence
-  levels;
-- causal relationships, chronology, conditions, caveats, and technical meaning;
-- the intended audience, genre, tone, length constraints, and required structure;
-- deliberate terminology, brand language, legal wording, and repository conventions unless the
-  operator explicitly asks to change them.
-
-Never invent anecdotes, sources, measurements, opinions, emotions, first-person experience, or
-concrete scene details to make prose feel human. Do not strengthen certainty, turn correlation into
-causation, narrow an assertion, remove attribution, or drop a necessary disclaimer merely to improve
-style. Changing meaning requires an explicit semantic-edit request; humanization alone is not that
-authority. If a natural rewrite requires information the source does not contain, preserve the
-uncertainty or ask one narrow question.
-
-Use the source's or supplied sample's voice. Do not manufacture a persona through slang,
-messiness, or punctuation; structured and restrained prose may fit the genre.
-
-## Workflow
-
-Identify the claims, evidence, confidence, requested action, and fixed wording before rewriting.
-For a file, inspect nearby prose and project language. Calibrate recurring vocabulary, rhythm,
-punctuation, directness, and humor from any supplied voice sample without copying distinctive
-phrases or exaggerating quirks; a sample does not authorize impersonation or invented experience.
-
-Diagnose phrasing in context rather than banning words. These are editorial heuristics, not proof
-of AI authorship: describe the wording and its effect, without inferring who or what wrote it.
-Read only the relevant sections of [references/patterns.md](references/patterns.md) for a broad audit,
-a stubborn passage, or an explanation of specific patterns. Ordinary rewrites need no catalog.
-
-Rewrite at the smallest useful radius, preserving navigation, genre conventions, and connected
-titles or captions outside the authorized scope. Use existing specifics only when meaning and scope
-survive. If specifics are missing, retain the assertion and attribution; flag an evidence gap
-separately when useful. For ungrounded verdicts, the reference's
-[material-grounding test](references/patterns.md#material-grounding-test) helps recover source-backed
-actions and observations without filling gaps.
-
-Compare the revision with the source: every factual detail and qualification must survive, no new
-claim may appear, and the voice must fit its audience. Read it aloud when useful. Do not expose
-private chain-of-thought or manufacture an internal critique transcript.
-
-## Output
-
-Default to the final rewrite only. Add a short change summary when it helps review or when the user
-asks what changed. For an audit, report the few highest-impact patterns with precise excerpts or
-locations. For file edits, preserve unrelated content and summarize the affected sections; show a
-full before/after only when requested or short enough to be useful.
-
-If the source contains unsupported claims, distinguish them from style problems. Humanization must
-not launder weak evidence into more convincing prose.
-
-## Attribution
-
-Adapted from [blader/humanizer](https://github.com/blader/humanizer), originally by Siqi Chen and
-distributed under the included [MIT license](LICENSE). This portable adaptation retains the useful
-pattern taxonomy while removing client-specific tool instructions and any guidance that could
-encourage invented facts or experiences.
+Adapted from [blader/humanizer](https://github.com/blader/humanizer), [MIT](LICENSE).

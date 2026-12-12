@@ -1,75 +1,59 @@
 ---
 name: git-operations
-description: Guide Git operations and diagnosis, including commit composition, sizing, grouping, messages, staging, synchronization, push, and transport recovery. Use for a requested Git operation or state diagnosis, requests to split changes into commits or draft/review commit messages, and authorized workflows reaching a commit checkpoint. Ordinary code editing alone does not trigger this skill. Includes requested merges, worktree preparation and explicitly requested ordered worktree integration.
+description: "Personal Git conventions and the ordered worktree integration procedure. Use when committing, splitting changes into commits, writing commit messages, naming branches, merging, pushing, preparing a worktree, diagnosing a push or transport failure, or finishing a task by integrating its worktree into the base («влей в базу», «заверши worktree»)."
 ---
 
 # Git operations
 
-This skill supplies an operating procedure, not permission. Apply the current request and the
-applicable `AGENTS.md` files first. A skill never expands authority to commit, switch branches,
-push, rewrite history, change remotes, or use another credential.
+`AGENTS.md` decides what needs my request. This file holds conventions and the traps that are easy to miss.
 
-## Case routes
+## Conventions
 
-The request or an observed Git state can activate a route at any point. Read the matching case
-directly before acting on it; leave other case files unloaded.
+- Branches: `<type>/<short-kebab-description>` or `<type>/<task-id>/<short-kebab-description>`.
+- Commits: Conventional Commits, `<type>(<scope>): <subject>`. English, imperative, lowercase start, no
+  final period, one scope. Describe the resulting behavior, not the activity.
+- No agent attribution or co-authorship trailers.
+- One commit is one coherent outcome: a fix goes with its test, a manifest with its lockfile, an
+  interface change with its required callers. Unrelated changes get separate commits. Every commit
+  works without a later one repairing it.
+- Stage by path or hunk and leave my other changes alone, including ones already staged.
 
-| Signal in the task or checkout | Route |
-| --- | --- |
-| Plan, stage, create, or review commits; choose their size, grouping, or messages | Read [Commit composition](references/commit-composition.md), then use the common procedure below for authorized mutations. |
-| Ask for push permission, push, create a remote branch, or rewrite a remote ref | [Remote publication](references/remote-publication.md) |
-| Sandbox/DNS, network, SSH agent, or HTTPS access failure; proposed transport/account change | [Transport failures](references/transport-failures.md) |
-| Fetch, pull, divergence, or a stale upstream marker such as `[⇡]` | [Synchronization and tracking](references/sync-and-tracking.md) |
-| Prepare or reuse an isolated task worktree | [Worktree preparation](references/worktree-prepare.md) |
-| Merge branches | [Merge](references/merge.md) |
-| Explicitly integrate a linked task worktree: update base, base into working, working into base | [Worktree integration](references/worktree-integrate.md) |
-| Prepare, update or review PR text and demonstrations | Use [pr-writer](../pr-writer/SKILL.md) for content. For a rendered Markdown preview, use [markdown-preview](../markdown-preview/SKILL.md). Remote actions retain their existing authority requirements. |
-| Maintain an open PR through comments, conflicts, or CI | Use existing authorized PR tools or an available PR workflow; do not install missing tools merely to follow this route. |
+## Merge
 
-For a one-time PR status request, report a fresh snapshot, including pending or unknown states.
-Monitor or wait only when the requested outcome requires it; a push alone does not.
+- Clean text is not proof. Check both sides for lost registrations, routes, config, migrations and
+  callers, then run checks covering behavior from both branches.
+- Never take a whole file as `ours` or `theirs` to clear markers. Regenerate generated files.
+- If the branches define different product behavior, stop and ask. Leave the merge uncommitted and
+  unaborted, resolve only the mechanical parts, and say what each option changes for users.
+- Never stash, reset or clean my work to make room for a merge.
 
-When choosing a branch name, follow project conventions. The default is
-`<type>/<short-kebab-description>` or `<type>/<task-id>/<short-kebab-description>`.
-Use `feat`, `fix`, `refactor`, `docs`, `test`, `perf`, `build`, `ci`, or `chore`.
+## Worktrees
 
-## Start
+Create one when I ask, when another agent writes in parallel, or when my uncommitted changes overlap
+the task. A long task or a dirty but separable checkout is not a reason. Default path:
+`../<repo-name>-<task-slug>`. Copy only the ignored files the task needs.
 
-1. Identify the selected checkout and task scope. Before a Git mutation, inspect repository root,
-   branch, HEAD, status, and `git worktree list --porcelain`. Include untracked files in the review.
-2. For read-only remote discovery, identify the named remote, sanitized repository target,
-   transport, and exact ref being queried. Discovery does not require an intended write identity
-   or grant authority to publish. Never print raw credential-bearing URLs or credential-helper
-   output.
-3. Immediately before a remote write, verify its authority, exact destination repository and ref,
-   local source SHA, current destination-ref SHA (or absence), transport, and intended write
-   identity. State that target and method. If the method, account, ref, or repository changes,
-   repeat the relevant write preflight. Configured access establishes availability, not authority.
+## Integrate a finished worktree
 
-## Execute and verify
+Only on my request. It covers the local pull, merges and task commits below, never a push or cleanup.
+A readiness question or a one-way merge request does not start it.
 
-- Keep staging and commits scoped to requested work. Inspect the exact staged diff before commit;
-  do not use a broad add, reset, clean, or force operation to make status look tidy.
-- Run the smallest authorized Git operation. A failed or ambiguous remote write requires state
-  reconciliation before any retry.
-- If a commit command's outcome is unknown, inspect HEAD, the index, and any resulting commit
-  against the recorded pre-commit state before retrying; a timeout or missing success message is
-  not proof that no commit was created.
-- Verify the resulting local SHA, exact destination-ref SHA when published, and branch tracking
-  state when relevant.
-  A command's success message alone does not prove all three.
+1. Confirm the task is complete and checked, in a linked worktree on its own branch. If this is the
+   primary checkout, or the base branch is unclear, stop and say so. The upstream of the working
+   branch is not necessarily the base.
+2. In the base's existing checkout, which must be clean: `git pull --ff-only <remote> <base>`. If the
+   base diverged, merge the fetched commit; do not rebase or reset.
+3. In the worktree: merge the base into the working branch and run the affected checks.
+4. If the base has not moved since step 2, merge the working branch into it, normally fast-forward.
+   If it moved, repeat from step 2.
+5. Report both branches, final SHAs and checks, and that nothing was pushed. Keep the branch and worktree.
 
-## Handoff format
+## Push and transport
 
-Report, in this order and without secrets:
-
-1. **Target:** checkout, branch, exact destination repository/ref, and transport if remote.
-2. **Action:** what ran and whether it succeeded, failed, or remains uncertain.
-3. **Evidence:** local SHA, remote SHA and tracking relation when applicable.
-4. **Remaining:** only concrete blockers or checks still needed. Say explicitly when work was local
-   only, pushed, or merely fetched; do not equate a push with deployment.
-
-Use project conventions for commit messages, branch names, and permissions. The selected reference
-owns its operation-specific constraints; common checks above apply to it.
-Choosing this skill does not authorize every route. Preparation does not imply integration, and
-ordinary merge does not imply the ordered worktree integration workflow.
+- Push through the configured remote. Do not switch URL, account or API write path on your own.
+- For an approved history rewrite use `--force-with-lease` against the expected remote SHA.
+- After an unclear push or commit result, check the actual ref (`git ls-remote`, `HEAD`) before retrying.
+- A push to a direct URL leaves `origin/<branch>` stale, so `[⇡]` may remain after a successful push.
+  Fetch that branch; do not push again or pull to clear the marker.
+- DNS or SSH agent errors inside a sandbox do not prove access is missing. Retry the same remote once
+  with a TTY and without extra SSH options or short timeouts.

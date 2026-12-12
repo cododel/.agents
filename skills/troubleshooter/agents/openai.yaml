@@ -1,6 +1,0 @@
-interface:
-  display_name: "Troubleshooter"
-  short_description: "Diagnoses and fixes concrete runtime failures"
-  default_prompt: "Use $troubleshooter to prove the root cause, fix it when requested, and verify the failure path."
-policy:
-  allow_implicit_invocation: true
