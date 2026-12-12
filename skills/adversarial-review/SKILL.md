@@ -18,8 +18,8 @@ Look for a reachable case that breaks an important guarantee. Read-only unless I
 4. Use an independent expected result: a small reference solution, enumeration, or an invariant. A copy
    of the production formula proves nothing.
 
-For a high-risk release or a disputed conclusion, use a reviewer with fresh context. Give it the
-requirements and the code, not your conclusions. Scale the number of reviewers to the risk.
+For a high-risk change or a disputed conclusion, use one reviewer with fresh context. Give it the
+requirements and the code, not your conclusions. Use more reviewers only when I ask.
 
 ## Security
 

@@ -24,7 +24,7 @@ A finding conflicting with the assignment remains available as evidence. Its pro
 
 Communication uses the authorization passed with the assignment. If delivery is unavailable, identify the undelivered report to the operator. On resumption or a progress-refresh request, the coordinator reconciles relevant child-chat results with the roadmap and repository. Background results become visible through delivered events or an explicit check.
 
-Use an existing plan and [task journal](../skills/task-journal/SKILL.md) when the handoff needs it. The coordinator owns shared records and supplies their resolved paths. Git-ignored records stay in their original checkout. A distinct child task may keep its own journal.
+Put the current agreement, open questions, checked results and next step in the handoff message. The receiving chat should not depend on memory or on files in another checkout.
 
 ## Accept and integrate results
 
