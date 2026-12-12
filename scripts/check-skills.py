@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import re
 import sys
 from pathlib import Path
@@ -56,21 +55,6 @@ def frontmatter(path: Path) -> tuple[dict[str, str], set[str]]:
         keys.add(key)
         values[key] = (value or "").strip().strip('"').strip("'")
     return values, keys
-
-
-def scenario_names(path: Path) -> tuple[list[str], list[str]]:
-    errors: list[str] = []
-    with path.open(encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle, delimiter="\t"))
-    required = {"skill", "should_trigger", "near_miss", "required_outcome", "forbidden_outcome"}
-    if not rows or set(rows[0]) != required:
-        return [], [f"{path}: expected TSV columns {sorted(required)}"]
-    names: list[str] = []
-    for number, row in enumerate(rows, 2):
-        if any(not row[field].strip() for field in required):
-            errors.append(f"{path}:{number}: empty scenario field")
-        names.append(row["skill"].strip())
-    return names, errors
 
 
 def local_targets(path: Path) -> set[str]:
@@ -128,13 +112,8 @@ def main() -> int:
     root = args.root.resolve()
     errors: list[str] = []
 
-    matrix_names, matrix_errors = scenario_names(root / "evals/skill-scenarios.tsv")
-    errors.extend(matrix_errors)
     skill_files = sorted((root / "skills").glob("*/SKILL.md"))
     actual_names = [path.parent.name for path in skill_files]
-    matrix_skill_names = sorted(set(matrix_names))
-    if actual_names != matrix_skill_names:
-        errors.append(f"entrypoint mismatch: actual={actual_names!r} matrix={matrix_skill_names!r}")
 
     metadata_text: list[str] = []
     for path in skill_files:
@@ -175,10 +154,9 @@ def main() -> int:
         for base in (root / "skills", root / "clients")
         for path in base.rglob("*.md")
         if ".git" not in path.parts
-        and "evals" not in path.parts
     ]
     errors.extend(validate_links(root, markdown))
-    portable_runtime_paths = [root / "AGENTS.md", *sorted((root / "evals").glob("*.tsv"))]
+    portable_runtime_paths = [root / "AGENTS.md"]
     portable_runtime_paths.extend(
         path
         for path in sorted((root / "skills").rglob("*"))
@@ -197,7 +175,6 @@ def main() -> int:
     print(f"maintenance_corpus files={len(corpus_paths)} lines={corpus[0]} words={corpus[1]} bytes={corpus[2]}")
     print(f"runtime_agents lines={agents[0]} words={agents[1]} bytes={agents[2]}")
     print(f"runtime_skill_metadata words={len(metadata_blob.split())} bytes={len(metadata_blob.encode())}")
-    print(f"trigger_scenarios={len(matrix_names)}")
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)

@@ -27,17 +27,16 @@ For frontend acceptance, capture the baseline before editing or attach ui-eviden
 
 ## Skills and repository map
 
-The packages under [skills/](skills/) hold what a capable agent would not know or do by default: personal conventions, bundled tools and easily missed traps. The [scenario matrix](evals/skill-scenarios.tsv) covers these top-level skill packages. The manual visual review capability is documented above.
+The packages under [skills/](skills/) hold what a capable agent would not know or do by default: personal conventions, bundled tools and easily missed traps. The manual visual review capability is documented above.
 
 | Area | Sources |
 | --- | --- |
-| Delivery | [Git operations](skills/git-operations/SKILL.md), [project onboarding](skills/project-onboarding/SKILL.md) |
-| Verification | [Testing evidence](skills/testing-evidence/SKILL.md), [adversarial review](skills/adversarial-review/SKILL.md) |
+| Delivery | [Feature brief](skills/feature-brief/SKILL.md), [Git operations](skills/git-operations/SKILL.md), [project onboarding](skills/project-onboarding/SKILL.md) |
+| Verification | [Feature closeout](skills/feature-closeout/SKILL.md), [testing evidence](skills/testing-evidence/SKILL.md), [adversarial review](skills/adversarial-review/SKILL.md) |
 | Records | [ADRs](skills/adr/SKILL.md), [contracts](skills/contract-writer/SKILL.md), [deferred issues](skills/issue-writer/SKILL.md), [Kaneo](skills/kaneo-task-workflow/SKILL.md) |
 | Tools and reference | [Markdown preview](skills/markdown-preview/SKILL.md), [Chrome DevTools CLI](skills/chrome-devtools-cli/SKILL.md) |
 | Writing and design | [Prose editing](skills/humanize/SKILL.md), [Cododel post covers](skills/cododel-post-covers/SKILL.md) |
 | Other resources | [macOS code intelligence manifest](capabilities/code-intelligence/manifest.json), [inactive Wiki skills](.disabled_skills/) |
-| Evaluation | [Skill scenarios](evals/skill-scenarios.tsv) |
 
 ## Validate the checkout
 
@@ -50,4 +49,4 @@ bun test tests/report-preview.test.ts
 git diff --check
 ```
 
-The [structure check](scripts/check-skills.py) matches `skills/*/SKILL.md` against the scenario matrix and checks local references in the skill tree. The [tests](tests/) exercise the validator and the Markdown preview server. For ui-evidence, [verify a first comparison](capabilities/visual-code-review/ui-evidence.md#verify-a-first-comparison).
+The [structure check](scripts/check-skills.py) validates `skills/*/SKILL.md` frontmatter and checks local references in the skill tree. The [tests](tests/) exercise the validator and the Markdown preview server. For ui-evidence, [verify a first comparison](capabilities/visual-code-review/ui-evidence.md#verify-a-first-comparison).
