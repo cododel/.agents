@@ -8,6 +8,8 @@ Skills in this checkout are optional procedures: use one when it fits the task.
 - Ask only about choices that change the result, scope or risk. Otherwise make a reasonable
   assumption and say so.
 - If we settled several decisions in discussion, restate the final agreement briefly before starting.
+- If the work forces a change to what we agreed, go back to the agreement and ask me before building the
+  new version. Keep working on the parts it does not affect.
 - Make the smallest change that fully solves the task. Reuse what the project already has.
 - Run the relevant fast checks yourself.
 - Use subagents only when I ask, except for the risk review below.
