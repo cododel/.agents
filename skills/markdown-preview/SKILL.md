@@ -36,7 +36,7 @@ It stops after five minutes without an open tab and after four hours in any case
 - Paths are relative to the manifest and must stay inside its folder, including through symlinks. For a
   single file the boundary is its own folder. If it uses media from a parent folder, put a temporary
   manifest in their common folder and keep it out of Git.
-- Keep drafts in the task's ignored scratch folder.
+- Keep drafts in a temporary or Git-ignored folder.
 
 ## Media and limits
 

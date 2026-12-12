@@ -31,13 +31,13 @@ The packages under [skills/](skills/) hold what a capable agent would not know o
 
 | Area | Sources |
 | --- | --- |
-| Delivery | [Git operations](skills/git-operations/SKILL.md), [localization](skills/localization/SKILL.md), [project onboarding](skills/project-onboarding/SKILL.md) |
+| Delivery | [Git operations](skills/git-operations/SKILL.md), [project onboarding](skills/project-onboarding/SKILL.md) |
 | Verification | [Testing evidence](skills/testing-evidence/SKILL.md), [adversarial review](skills/adversarial-review/SKILL.md) |
 | Records | [ADRs](skills/adr/SKILL.md), [contracts](skills/contract-writer/SKILL.md), [deferred issues](skills/issue-writer/SKILL.md), [Kaneo](skills/kaneo-task-workflow/SKILL.md) |
 | Tools and reference | [Markdown preview](skills/markdown-preview/SKILL.md), [Chrome DevTools CLI](skills/chrome-devtools-cli/SKILL.md) |
 | Writing and design | [Prose editing](skills/humanize/SKILL.md), [Cododel post covers](skills/cododel-post-covers/SKILL.md) |
 | Other resources | [macOS code intelligence manifest](capabilities/code-intelligence/manifest.json), [inactive Wiki skills](.disabled_skills/) |
-| Evaluation | [Skill scenarios](evals/skill-scenarios.tsv). Written for the earlier, larger rule set and kept for comparison: [agent behavior scenarios](evals/agent-behavior.tsv), [behavior probes](evals/behavior-probes.md), [feature closeout fixtures](evals/feature-closeout/README.md), [issue triage probes](evals/issue-triage-probes.md), [skill evolution probes](evals/skill-evolution-probes.md) |
+| Evaluation | [Skill scenarios](evals/skill-scenarios.tsv) |
 
 ## Validate the checkout
 
@@ -50,4 +50,4 @@ bun test tests/report-preview.test.ts
 git diff --check
 ```
 
-The [structure check](scripts/check-skills.py) matches `skills/*/SKILL.md` against the scenario matrix and checks local references in the skill tree. The [tests](tests/) exercise the validator and the Markdown preview server. For ui-evidence, [verify a first comparison](capabilities/visual-code-review/ui-evidence.md#verify-a-first-comparison). The [behavior probes](evals/behavior-probes.md) describe how to evaluate what an agent actually does and record the limits of each trial.
+The [structure check](scripts/check-skills.py) matches `skills/*/SKILL.md` against the scenario matrix and checks local references in the skill tree. The [tests](tests/) exercise the validator and the Markdown preview server. For ui-evidence, [verify a first comparison](capabilities/visual-code-review/ui-evidence.md#verify-a-first-comparison).

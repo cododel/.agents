@@ -12,7 +12,6 @@ description: "Personal Git conventions and the ordered worktree integration proc
 - Branches: `<type>/<short-kebab-description>` or `<type>/<task-id>/<short-kebab-description>`.
 - Commits: Conventional Commits, `<type>(<scope>): <subject>`. English, imperative, lowercase start, no
   final period, one scope. Describe the resulting behavior, not the activity.
-- No agent attribution or co-authorship trailers.
 - One commit is one coherent outcome: a fix goes with its test, a manifest with its lockfile, an
   interface change with its required callers. Unrelated changes get separate commits. Every commit
   works without a later one repairing it.

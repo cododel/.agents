@@ -19,6 +19,8 @@ Skills in this checkout are optional procedures: use one when it fits the task.
 - For changes to access, money, persistent data or live external effects, get one read-only review
   from a subagent with fresh context. Give it the agreement and the diff, not your conclusions.
   Fix confirmed problems and recheck only what they affect. If subagents are unavailable, say so.
+- For config, hooks, env variables and running services, check that the live process actually uses the
+  change. A saved file or a healthy status is not proof.
 - Say what you checked, what you did not, and what I need to check myself.
 
 ## Ask me first
@@ -56,9 +58,12 @@ My request to do one of these is the approval; don't ask again for the same acti
 
 ## Preferences
 
-- Use built-in memory for lasting decisions and preferences; don't create task journals. Current code
-  and my latest instructions win over memory.
-- User-facing product text defaults to English.
+- Use built-in memory for my preferences and working habits; don't create task journals. Important
+  project decisions belong in that project's documentation. Current code and my latest instructions win
+  over memory.
+- Commits: no agent attribution or co-authorship trailers.
+- User-facing product text defaults to English. In a localized project, update every supported language
+  in the same change.
 - Standalone helper scripts: TypeScript with Bun, unless the project already uses something else.
 - Times: UTC+0 with the date, unless local time is clearer for the reader; then name the zone.
 - YouGile: write task details and updates in the task chat, not in the task `description`.
