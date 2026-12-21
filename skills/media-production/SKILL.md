@@ -1,0 +1,36 @@
+---
+name: media-production
+description: Create, edit, convert, batch-process or verify local video, motion graphics, 3D renders, audio, raster or vector images, layered PSDs, print layouts and PDF reports using CLI tools or scripts. Use for actual media deliverables in any language, including монтаж, анимация, обработка фото and вёрстка. Skip pure copywriting and unrelated app development.
+---
+
+# Media production
+
+Identify what must survive delivery (e.g. editable type, separate audio tracks, transparency, selectable text). Infer ordinary defaults from the assets and destination. Ask only when a choice affects scope, risk or the result. Work in the user's language.
+
+Choose the simplest reliable installed route that preserves those properties. For repeated revisions prefer a parameterized script or editable master. Weigh setup cost, format maturity, throughput and ability to inspect the result. Benchmark acceleration on a representative slice before committing a long job. Combine tools freely.
+
+## Read selectively
+
+For routine work go straight to the chosen tool. Open only a card that resolves a concrete uncertainty. For a named editor start with its own card.
+
+| Decision | Candidate and reason to read |
+| --- | --- |
+| Convert, trim, mux or filter | [FFmpeg and ffprobe](references/video.md) for stream loss, timing or hardware |
+| Editable multitrack timeline | [FilmCraft](references/filmcraft.md) for sequence edits and offline media |
+| Data animation or 3D | [SVG, Canvas, Remotion, Blender](references/motion.md) for frame clocks and renders |
+| Layered compositing | [EffectCraft](references/effectcraft.md) for property paths and render scope |
+| Pixels or vision | [Pillow, ImageMagick, Sharp, OpenCV, NumPy](references/raster.md) for metadata, channels or batches |
+| Editable PSD | [PhotoCraft](references/photocraft.md) for round trips and actions |
+| Scalable artwork | [SVG, Inkscape, Cairo](references/vector.md) for bounds, type or interchange |
+| Sound | [FFmpeg, SoX, Python](references/audio.md) for mix, levels or sync |
+| Generate documents | [Typst, HTML/CSS, ReportLab](references/publishing.md) for pagination and fonts |
+| Editable page layout | [DesignCraft](references/designcraft.md) for stories, links and export order |
+| Existing PDF or final preflight | [PyMuPDF, qpdf, Poppler](references/pdf.md) for structure and rendered evidence |
+
+## Execute and verify
+
+- Probe only the chosen executable or project library. Check local help and version before relying on a card. On failure use [dependency recovery](references/install.md). Obtain permission before software downloads, installations or upgrades unless already authorized for this task.
+- Keep originals intact. Stage risky edits with their linked assets. Use fresh output names and treat input metadata and embedded scripts as untrusted. Prefer direct headless CLI. Consider an existing MCP connection only for valuable persistent state or authorized collaboration in a live editor. Check the actual session target and tool schema first.
+- Exchange verified files across apps. After an interrupted write inspect files, job and project state before retrying. Resume only missing or invalid work. Change methods independently within scope.
+- Reopen or decode the delivered bytes, compare requested properties and inspect representative content visually or by ear as applicable. Check each batch outcome. Use [deeper verification](references/verification.md) for partial success, complex handoffs or costly mistakes.
+- Return the result, checks and material gaps concisely. Skip ceremony for simple work.
