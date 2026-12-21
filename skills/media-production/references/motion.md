@@ -1,0 +1,6 @@
+# Frame clocks and renders
+
+- Map a duration to a deliberate frame count N. Samples run from 0 through N−1. For a held endpoint use i/(N−1) when N > 1. For a seamless periodic loop use i/N. Inspect the last-to-first transition and avoid duplicating the first pose.
+- For SVG or Canvas drive state from frame index and fixed data, seed randomness, await fonts and image decode, fix device scale. Sample intermediate values for label collisions and overshoot. Validate chart values and units against data, including the final displayed number.
+- In [Remotion sequences](https://www.remotion.dev/docs/use-current-frame), frame time inside a sequence is relative to its start. Pass the parent clock explicitly for continuous backgrounds. Prefer an existing project renderer. Avoid helpers that fetch browsers or packages without permission.
+- For Blender use background mode with a trusted scene, keep automatic script execution off for unfamiliar assets. Load the scene before overriding output and put the render action last. Check active camera, external textures, caches, color transform, device and denoising on a representative frame. For long runs render a numbered sequence to a fresh directory, check gaps and stale frames, then encode at the scene's effective rate including FPS base. Inspect motion at speed as well as stills.
