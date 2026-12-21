@@ -90,6 +90,12 @@ covering the actual action and target.
 
 ## Direct Changes And Code Quality
 
+- Version each prompt rewriter as `vX.Y.Z`. Keep `v1.0.0` through all revisions and tests up to
+  and including its first production run. After that, bump the version only when a substantive
+  instruction change warrants separate generation statistics. Increment `X` for a fundamental
+  change in logic or architecture, `Y` for a functional update that may cause regressions, or
+  `Z` for a fix that restores expected behavior. Reset lower components to zero and track
+  intermediate revisions in Git.
 - Use English as the default and localization fallback for user-facing product text.
 - Base additions and structural changes on established requirements and necessary correctness
   guarantees. Reuse alone cannot justify new data or behavior.
