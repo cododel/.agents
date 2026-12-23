@@ -1,6 +1,6 @@
 ---
 name: feature-closeout
-description: "Accept finished work against what we agreed: check every point, look for missed scenarios, fix confirmed defects and say what is left for me. Use when I ask for a closeout or acceptance («прими работу», «проведи приёмку»). Not for an ordinary diff review or a merge."
+description: "Accept finished work against what was agreed: check every point, look for missed scenarios, fix confirmed defects and say what is left for the user. Use when asked for a closeout or acceptance («прими работу», «проведи приёмку»). Not for an ordinary diff review or a merge."
 ---
 
 # Feature Closeout

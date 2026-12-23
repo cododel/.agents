@@ -5,10 +5,10 @@ description: "Create or revise Alexander (Cododel)'s branded post covers in his 
 
 # Cododel Post Covers
 
-Create a cover that identifies the post at a glance. The operator explicitly adopted the retained
-example as his signature cover style. Use [the approved SVG](assets/approved-cover.svg) as an
-editable composition reference and inspect [its PNG](assets/approved-cover.png) before authoring.
-These are a cover example, not instructions to reuse its topic or document icon for every post.
+Create a cover that identifies the post at a glance. My signature style is set by
+[the approved SVG](assets/approved-cover.svg): use it as an editable composition reference and inspect
+[its PNG](assets/approved-cover.png) before authoring. It is one example, so do not reuse its topic or
+document icon for every post.
 
 ## Visual language
 

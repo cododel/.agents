@@ -1,6 +1,6 @@
 ---
 name: adr
-description: "Record a significant architecture decision I made, or review existing ADRs. Use when an agreed choice with real alternatives is worth remembering beyond the task, or when asked to check ADRs. Not for routine choices or current behavior."
+description: "Record a significant architecture decision the user made, or review existing ADRs. Use when an agreed choice with real alternatives is worth remembering beyond the task, or when asked to check ADRs. Not for routine choices or current behavior."
 ---
 
 # Architecture Decision Records

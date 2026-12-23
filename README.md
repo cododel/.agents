@@ -35,7 +35,7 @@ The packages under [skills/](skills/) hold what a capable agent would not know o
 | Verification | [Feature closeout](skills/feature-closeout/SKILL.md), [testing evidence](skills/testing-evidence/SKILL.md), [adversarial review](skills/adversarial-review/SKILL.md) |
 | Records | [ADRs](skills/adr/SKILL.md), [contracts](skills/contract-writer/SKILL.md), [deferred issues](skills/issue-writer/SKILL.md), [Kaneo](skills/kaneo-task-workflow/SKILL.md) |
 | Tools and reference | [Markdown preview](skills/markdown-preview/SKILL.md), [Chrome DevTools CLI](skills/chrome-devtools-cli/SKILL.md) |
-| Writing and design | [Prose editing](skills/humanize/SKILL.md), [Cododel post covers](skills/cododel-post-covers/SKILL.md) |
+| Writing and design | [Prose editing](skills/humanize/SKILL.md), [Cododel post covers](skills/cododel-post-covers/SKILL.md), [liquid glass for the web](skills/liquid-glass-web/SKILL.md) |
 | Media | [Media production](skills/media-production/SKILL.md) · [Setup, sources and acceptance checks](docs/media-production.md) |
 | Other resources | [macOS code intelligence manifest](capabilities/code-intelligence/manifest.json), [inactive Wiki skills](.disabled_skills/) |
 

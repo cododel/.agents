@@ -1,6 +1,6 @@
 interface:
   display_name: "Testing Evidence"
-  short_description: "Meaningful TDD and trustworthy verification evidence"
+  short_description: "Checks whether tests and results prove a claim"
   default_prompt: "Use $testing-evidence to check whether these tests prove the behavior they claim."
 policy:
   allow_implicit_invocation: true

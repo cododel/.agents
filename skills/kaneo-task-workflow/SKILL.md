@@ -1,6 +1,6 @@
 ---
 name: kaneo-task-workflow
-description: "Work with Kaneo tasks through its MCP server. Use only when I mention Kaneo, give a Kaneo link, or the project's instructions name it as the tracker. The word \"task\" or \"issue\" alone is not enough."
+description: "Work with Kaneo tasks through its MCP server. Use only when the user mentions Kaneo, gives a Kaneo link, or the project's instructions name it as the tracker. The word \"task\" or \"issue\" alone is not enough."
 ---
 
 # Kaneo

@@ -1,6 +1,6 @@
 ---
 name: issue-writer
-description: "Record deferred work as a local Issue file in the repository, check whether an existing Issue is still relevant, or close it. Use only when I ask to record, postpone, review or close. Finding debt during other work calls for a brief mention, not a file."
+description: "Record deferred work as a local Issue file in the repository, check whether an existing Issue is still relevant, or close it. Use only when asked to record, postpone, review or close. Finding debt during other work calls for a brief mention, not a file."
 ---
 
 # Issue Writer

@@ -1,6 +1,6 @@
 ---
 name: feature-brief
-description: "Research a task and settle the open product or architecture choices with me before implementation. Use when I ask for a briefing or want to work through open questions first («проведи брифинг», «согласуй развилки»). Not for a clear request or a routine implementation plan."
+description: "Research a task and settle the open product or architecture choices with the user before implementation. Use when asked for a briefing or to work through open questions first («проведи брифинг», «согласуй развилки»). Not for a clear request or a routine implementation plan."
 ---
 
 # Feature Brief

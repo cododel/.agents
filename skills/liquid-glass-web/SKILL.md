@@ -1,6 +1,6 @@
 ---
 name: liquid-glass-web
-description: Build refractive "liquid glass" UI for the web (Apple Liquid Glass style) that renders the same in Chrome, Safari/iOS and Firefox — SVG feDisplacementMap applied through CSS filter to the content itself, runtime displacement maps, chromatic fringe and rim highlights, press/squish springs, WebKit-specific fixes, WebGL for video. Ships the liquidglass.dev web components (switch, slider, segmented, button, panel, navbar, menu bar, toast, dock, lens), the zero-dependency engine, a reference page and a three-engine screenshot script. Use whenever a web or front-end task (HTML/CSS/React/Vue/Svelte) asks for liquid glass, glass refraction, a glass lens or magnifier, glassmorphism that should actually bend light, or Apple-style glass switches, sliders, segmented controls, tab indicators, cards, navbars, menus, toasts or docks — and when a backdrop-filter glass effect does not show up in Safari or Firefox. Not for native SwiftUI/UIKit apps (use the system glassEffect there).
+description: Build refractive "liquid glass" web UI (Apple Liquid Glass style) that bends light the same way in Chrome, Safari/iOS and Firefox, with ready-made web components, a zero-dependency engine and a three-engine screenshot script. Use when a front-end task asks for liquid glass, refraction, a glass lens or glassmorphism that actually bends light, or when a backdrop-filter glass effect does not show up in Safari or Firefox. Not for native SwiftUI/UIKit apps (use the system glassEffect there).
 ---
 
 # Liquid glass for the web
@@ -95,11 +95,11 @@ Symptom → cause → fix, with the measurements: [references/browser-quirks.md]
 
 ## Step 5 — verify before handing over
 
-1. Serve the page (the project's dev server, or `python3 scripts/serve.py <dir>`). **Avoid browser-blocked ports** (e.g. 4190, 6000, 6665–6669, 10080): WebKit silently refuses them and the page stays `about:blank`.
-2. On macOS run `scripts/shoot.sh "<url>?hold=2500" <out-dir>` → Chrome (2x), WebKit (2x — the system WebKit is Safari's engine) and Firefox screenshots. **Crop and compare at full resolution**; don't judge from thumbnails. Check: the glass is present in all three, rims really bend, text outside the lens is crisp, controls line up with their copies.
+1. Serve the page (the project's dev server, or `python3 <skill-directory>/scripts/serve.py <dir>`). **Avoid browser-blocked ports** (e.g. 4190, 6000, 6665–6669, 10080): WebKit silently refuses them and the page stays `about:blank`.
+2. On macOS run `<skill-directory>/scripts/shoot.sh "<url>?hold=2500" <out-dir>` → Chrome (2x), WebKit (2x — the system WebKit is Safari's engine) and Firefox screenshots. **Crop and compare at full resolution**; don't judge from thumbnails. Check: the glass is present in all three, rims really bend, text outside the lens is crisp, controls line up with their copies.
    - `hold` only works with `serve.py`: `firefox --screenshot` fires on the load event, before the glass exists, unless the load event is held back.
    - Firefox headless screenshots omit WebGL canvases; read pixels back in the page to check WebGL there.
-3. **Check interactive states in real time** with `node scripts/chrome-shot.mjs <url> out.png --actions '[{"type":"move","x":300,"y":200}]' --eval "js"`. Chrome's `--virtual-time-budget` screenshots can freeze springs mid-animation and show states no user will ever see.
+3. **Check interactive states in real time** with `node <skill-directory>/scripts/chrome-shot.mjs <url> out.png --actions '[{"type":"move","x":300,"y":200}]' --eval "js"`. Chrome's `--virtual-time-budget` screenshots can freeze springs mid-animation and show states no user will ever see.
 4. Motion: two WebKit snapshots at different delays (5th argument of `snap-webkit`) — the lens must render in its new position and the filter id must change.
 5. When possible, look at it on a real iPhone.
 6. When unsure how something should behave, open `assets/demo.html` through `serve.py`: `?pressed` freezes pressed states, `?auto` animates everything.

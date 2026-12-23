@@ -1,6 +1,6 @@
 ---
 name: markdown-preview
-description: "Open local Markdown as a rendered page in the browser: a README, documentation, notes, or Issue and pull request drafts, with images and video. Use when I ask to see or preview Markdown, not to summarize it."
+description: "Open local Markdown as a rendered page in the browser: a README, documentation, notes, or Issue and pull request drafts, with images and video. Use when asked to see or preview Markdown, not to summarize it."
 ---
 
 # Markdown preview

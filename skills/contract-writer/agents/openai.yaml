@@ -1,6 +1,6 @@
 interface:
   display_name: "Contract Writer"
   short_description: "Maintains lightweight stable-boundary contracts"
-  default_prompt: "Use $contract-writer to align the stable boundary contract with established behavior."
+  default_prompt: "Use $contract-writer to update the contract for this boundary with the guarantees we agreed."
 policy:
   allow_implicit_invocation: true
