@@ -7,7 +7,7 @@ description: Create, edit, convert, batch-process or verify local video, motion 
 
 Identify what must survive delivery (e.g. editable type, separate audio tracks, transparency, selectable text). Infer ordinary defaults from the assets and destination. Ask only when a choice affects scope, risk or the result. Work in the user's language.
 
-Choose the simplest reliable installed route that preserves those properties. Treat the reference cards as decision aids. Choose techniques from the actual material and delivery constraints. When automation helps, write or adapt scripts in the working project. Keep the skill focused on reusable principles, trade-offs and verification criteria. For repeated revisions prefer a parameterized script or editable master. Weigh setup cost, format maturity, throughput and ability to inspect the result. Benchmark acceleration on a representative slice before committing a long job. Combine tools freely.
+Choose the simplest reliable installed route that preserves those properties. Treat the reference cards as decision aids. Choose techniques from the actual material and delivery constraints. When automation helps, write or adapt scripts in the working project. For repeated revisions prefer a parameterized script or editable master. Weigh setup cost, format maturity, throughput and ability to inspect the result. Benchmark acceleration on a representative slice before committing a long job. Combine tools freely.
 
 ## Read selectively
 
@@ -16,7 +16,11 @@ For routine work go straight to the chosen tool. Open only a card that resolves 
 | Decision | Candidate and reason to read |
 | --- | --- |
 | Convert, trim, mux or filter | [FFmpeg and ffprobe](references/video.md) for stream loss, timing or hardware |
-| Localize a finished video | [Video localization](references/localization.md) for the workflow and links to tracking, restoration, text animation, dubbing and quality checks |
+| Localize a finished video | [Video localization](references/localization.md) for planning, inventory and revisions |
+| Follow moving lettering or surfaces | [Tracking and geometry](references/localization-tracking.md) for what moves together and what stays fixed |
+| Remove original lettering | [Background and layer restoration](references/localization-restoration.md) for repairing the scene underneath |
+| Animate translated text or credits | [Typography, animation and credits](references/localization-animation.md) for layout, reveals and scrolling rolls |
+| Check a localized video | [Verification and review](references/localization-qa.md) for missed text, visible repairs and timing errors |
 | Editable multitrack timeline | [FilmCraft](references/filmcraft.md) for sequence edits and offline media |
 | Data animation or 3D | [SVG, Canvas, Remotion, Blender](references/motion.md) for frame clocks and renders |
 | Layered compositing | [EffectCraft](references/effectcraft.md) for property paths and render scope |

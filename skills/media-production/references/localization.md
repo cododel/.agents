@@ -9,16 +9,6 @@ Keep graphics, voice and mix independently replaceable on the source presentatio
 3. Translate complete phrases in context. Classify each track by surface, depth, motion, lighting, reveal and occlusion. Identify when those conditions change. Test a representative sequence including a difficult transition before scaling up.
 4. Render from the source, review the encoded result and recheck corrections in context. For a graphics-only request keep audio work out of scope.
 
-## Choose a reference
-
-| Decision | Read |
-| --- | --- |
-| What moves together and what stays fixed? | [Tracking and geometry](localization-tracking.md) |
-| How can the original scene survive removal of the lettering? | [Background and layer restoration](localization-restoration.md) |
-| How should the translated text appear, move and disappear? | [Typography, animation and credits](localization-animation.md) |
-| How should voice, effects and timing be compared? | [Dubbing and mix](localization-dubbing.md) |
-| How can missed text, visible repairs and timing errors be found? | [Verification and review](localization-qa.md) |
-
 ## Scale across revisions
 
 - Keep observations, source times, transforms, confidence, repair choices and style presets separate from translated copy. In automatic runs derive the baseline from footage and record manual overrides separately. Keep implementation code in the working project.
