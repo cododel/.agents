@@ -65,12 +65,11 @@ My request to do one of these is the approval; don't ask again for the same acti
 - Commits: no agent attribution or co-authorship trailers.
 - User-facing product text defaults to English. In a localized project, update every supported language
   in the same change.
-- Version each prompt rewriter as `vX.Y.Z`. Keep `v1.0.0` through all revisions and tests up to
-  and including its first production run. After that, bump the version only when a substantive
-  instruction change warrants separate generation statistics. Increment `X` for a fundamental
-  change in logic or architecture, `Y` for a functional update that may cause regressions, or
-  `Z` for a fix that restores expected behavior. Reset lower components to zero and track
-  intermediate revisions in Git.
+- Versions, unless the project has its own scheme: `vX.Y.Z`. Keep `v1.0.0` through the first production
+  run, however many drafts and tests it takes. After that, bump only when a change must be told apart
+  from the previous version in production, not for every edit: `X` for a fundamental change in logic or
+  architecture, `Y` for a functional update that may cause regressions, `Z` for a fix. Git tracks the
+  revisions in between.
 - Standalone helper scripts: TypeScript with Bun, unless the project already uses something else.
 - Times: UTC+0 with the date, unless local time is clearer for the reader; then name the zone.
 - YouGile: write task details and updates in the task chat, not in the task `description`.
