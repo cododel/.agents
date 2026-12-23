@@ -1,7 +1,7 @@
 # Global Agent Rules
 
 Personal defaults for every project. Project rules and my explicit instructions take precedence.
-Skills in this checkout are optional procedures: use one when it fits the task.
+Skills are optional procedures: use one when it fits the task.
 
 ## Working on a task
 
@@ -12,7 +12,6 @@ Skills in this checkout are optional procedures: use one when it fits the task.
   new version. Keep working on the parts it does not affect.
 - Make the smallest change that fully solves the task. Reuse what the project already has.
 - Run the relevant fast checks yourself.
-- Use subagents only when I ask, except for the risk review below.
 
 ## Finishing a task
 
