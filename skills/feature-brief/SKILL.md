@@ -1,25 +1,24 @@
 ---
 name: feature-brief
-description: "Research a task and settle the open product or architecture choices with the user before implementation. Use when asked for a briefing or to work through open questions first («проведи брифинг», «согласуй развилки»). Not for a clear request or a routine implementation plan."
+description: "Use when asked to work through a task or open decisions before implementation («проведи брифинг», «согласуй развилки»). Skip routine planning and clear implementation requests."
 ---
 
 # Feature Brief
 
-Research first, then ask, then write down what we agreed. A briefing does not change code.
+Help me decide what is worth doing. Keep the project unchanged during the brief.
 
-1. **Research.** Trace the affected paths through the code, project docs and earlier decisions. For external
-   services, read the current documentation. Do not ask me what the evidence can answer.
-2. **Ask about real forks.** These are choices that change behavior, scope, risk, cost, data or lasting
-   architecture. For each one give what you found, the workable options with their consequences, and your
-   recommendation. Ask related questions together, and hold back any that depend on an earlier answer. When
-   a choice is easier to judge by seeing it, show a mockup, sample text or throwaway prototype outside the
-   project code. If there are no forks, say so and move on.
-3. **Raise what I missed.** Consider failure and retry, existing users and data, permissions, money and
-   limits. Mention only what matters for this task.
-4. **Write the agreement.** Numbered points with an observable "done when", then what is out of scope. Mark
-   assumptions I have not confirmed: your recommendation or my silence is not a decision. The same list is
-   used later by [feature-closeout](../feature-closeout/SKILL.md).
+1. **Investigate.** Check the relevant code, project docs, prior decisions and current external
+   documentation. Distinguish observations from suspected causes. If the expected benefit is
+   uncertain, suggest a cheap way to test it. Consider simpler options, including doing nothing.
+2. **Develop the choice.** Show viable alternatives, their consequences and your recommendation.
+   Use examples, mockups or isolated experiments when more useful than questions. Flag relevant
+   risks I missed, including failure, retries, permissions, data, cost and existing users.
+3. **Resolve gaps.** Answer factual questions from evidence first. Ask for specific missing sources
+   or choices only I can make. Group related questions and defer dependent ones. Skip questions
+   when you have enough to proceed.
+4. **Summarize in chat.** Give short numbered points with observable acceptance criteria, constraints
+   and exclusions for [feature-closeout](../feature-closeout/SKILL.md). Distinguish what I chose or
+   delegated from assumptions and proposals. Silence settles nothing. Create a brief file only on request.
 
-Use the planning mode and question tool if they are available, otherwise ask in chat. Do not create a
-separate brief file unless I ask. If I already asked for the implementation, start once the forks are
-settled. Otherwise wait for my go-ahead.
+If implementation was requested, proceed once success is checkable and the remaining choices are yours.
+Otherwise finish with the brief and wait for my go-ahead before implementing.

@@ -11,7 +11,7 @@ Keep graphics, voice and mix independently replaceable on the source presentatio
 
 ## Scale across revisions
 
-- Keep observations, source times, transforms, confidence, repair choices and style presets separate from translated copy. In automatic runs derive the baseline from footage and record manual overrides separately. Keep implementation code in the working project.
+- Keep observations, source times, transforms, confidence, repair choices and style presets separate from translated copy. In automatic runs derive the baseline from footage and record manual overrides separately.
 - Reuse templates for recurring layouts after checking geometry and timing. A wording change can reuse motion analysis. A changed source, cut, mask or transform may invalidate dependent repairs and renders.
 - Render affected ranges with enough neighboring frames for tracking, fades and effects. Check joins against the source clock. Preserve the comparison version and reproducible inputs. Release disposable caches only after verifying delivery and recoverability.
 - For scaling studies report automatic coverage against a reviewed sample, time per stage, paid usage and manual correction time per delivered minute. Separate first runs from cached revisions.

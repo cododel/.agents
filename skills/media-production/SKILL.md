@@ -7,7 +7,7 @@ description: Create, edit, convert, batch-process or verify local video, motion 
 
 Identify what must survive delivery (e.g. editable type, separate audio tracks, transparency, selectable text). Infer ordinary defaults from the assets and destination. Ask only when a choice affects scope, risk or the result. Work in the user's language.
 
-Choose the simplest reliable installed route that preserves those properties. Treat the reference cards as decision aids. Choose techniques from the actual material and delivery constraints. When automation helps, write or adapt scripts in the working project. For repeated revisions prefer a parameterized script or editable master. Weigh setup cost, format maturity, throughput and ability to inspect the result. Benchmark acceleration on a representative slice before committing a long job. Combine tools freely.
+Choose the simplest reliable installed route that preserves those properties. Treat the reference cards as decision aids. Choose techniques from the actual material and delivery constraints. Keep one-off scripts outside the project. Include reusable automation only when in scope. For repeated revisions prefer a parameterized script or editable master. Weigh setup cost, format maturity, throughput and ability to inspect the result. Benchmark acceleration on a representative slice before committing a long job. Combine tools freely.
 
 ## Read selectively
 

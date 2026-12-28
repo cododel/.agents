@@ -1,6 +1,6 @@
 ---
 name: contract-writer
-description: "Create or update a living contract: a short document of what a stable boundary guarantees now. Use when agreed guarantees change, or when a lasting obligation has no documented owner. Not for plans, decision history or describing existing code."
+description: "Write a requested contract or maintain agreed guarantees at a stable boundary when the task requires it. Skip plans, decision history and descriptions of existing code."
 ---
 
 # Contract Writer
@@ -10,7 +10,8 @@ It is edited in place. Why a path was chosen belongs in an [ADR](../adr/SKILL.md
 
 ## When to write
 
-If a document, schema or API already owns the rule, update that. Create a new contract only when all four hold:
+Write only within the agreed scope. Otherwise propose the update. Prefer the existing owner
+(document, schema or API). A new contract needs all four conditions.
 
 1. The behavior or responsibility is lasting and agreed.
 2. Breaking it has concrete consequences for users, compatibility or correctness.

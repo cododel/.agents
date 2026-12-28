@@ -1,6 +1,6 @@
 ---
 name: adr
-description: "Record a significant architecture decision the user made, or review existing ADRs. Use when an agreed choice with real alternatives is worth remembering beyond the task, or when asked to check ADRs. Not for routine choices or current behavior."
+description: "Record a significant architecture decision when requested or required by the project, or review existing ADRs. Skip routine choices and descriptions of current behavior."
 ---
 
 # Architecture Decision Records
@@ -15,8 +15,8 @@ An ADR preserves what I chose and why, as of that date. Current rules belong in 
   never reconstruct it.
 - It is worth recording when reversal is expensive, the choice crosses a stable boundary, sets a
   precedent, or rejected alternatives would otherwise be forgotten.
-- During approved implementation or documentation work, a qualifying decision needs no separate request.
-  A review or a plan does not authorize writing one.
+- Write when requested or required by project rules for the agreed work.
+  Otherwise suggest it. Reviews and plans are read-only.
 - One decision per record; one paragraph can be enough. Search existing ADRs first.
 - Keep the decision date separate from the recording date. If it is unknown, write `Unknown`.
 - Follow the project's convention. Otherwise use `docs/adr/ADR-YYYYMMDD-<english-slug>.md` and the

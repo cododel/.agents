@@ -12,7 +12,7 @@ parallel ones.
 
 ## Environment helper
 
-When the project uses an env file and setup needs input, provide an interactive helper:
+For an agreed interactive helper in a project using an env file, follow these conventions.
 
 - TypeScript with Bun and a named `package.json` script, unless the project uses another toolchain or Bun
   would become an extra prerequisite.
@@ -30,10 +30,11 @@ When the project uses an env file and setup needs input, provide an interactive 
 - Cover both clean and existing installs: which keys to add, rename or remove, how to keep current secrets,
   and whether a migration, restart or redeploy is needed.
 - A first-install secret generator must never rotate credentials during an upgrade.
-- Update the guide, env template, helper, CI and runbook examples that use the changed path together.
+- Check affected guides, env templates, helpers, CI and runbooks. Update only what the requested
+  change requires. Flag any other gaps.
 
 ## Check
 
-Run the documented steps from the stated directory with dummy values. For the helper, compare the copied
+Run in-scope setup steps with dummy values from the documented directory. For the helper, compare the copied
 keys with the template and real consumers, and test invalid input, skipping, cancellation and clipboard
 failure without touching my real clipboard. Say what ran and what is left for the operator. Do not deploy.
