@@ -30,7 +30,10 @@ Skills are optional. They never expand the assignment.
   from a subagent with fresh context. Give it the agreement and diff without your conclusions.
   If unavailable, say so. Fix confirmed issues in scope and recheck affected paths.
 - For config, hooks, environment variables and services, verify what the running process uses.
-- Report changes, material assumptions, checks, gaps and what I should verify.
+- Briefly describe what you changed, where and with what effect. Note material assumptions,
+  check results, gaps and what I should verify.
+- Always highlight any action outside the agreed scope, even if you consider it justified or
+  have undone it. Explain why you took it, its impact and the current state.
 
 ## Ask me first
 
