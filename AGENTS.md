@@ -65,8 +65,10 @@ My request covers the specified action and target. Don't ask twice.
 
 ## Preferences
 
-- Use built-in memory for preferences and habits. No task journals. Keep agreed project records in
-  project docs. Current code and my latest instructions outrank memory.
+- Preserve knowledge whose loss could lead to a wrong decision or costly rediscovery.
+  Keep affected project docs current. Follow local conventions and avoid repeating what
+  the code already makes clear. Keep working plans out of the repo.
+- Report unrelated problems. Record deferred work in the project's tracker only when asked.
 - No agent attribution or co-authorship trailers in commits.
 - User-facing product text defaults to English. Update all supported languages together.
 - Follow project versioning. Otherwise keep `v1.0.0` through the first production run. Bump
