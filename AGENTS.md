@@ -1,7 +1,7 @@
 # Global Agent Rules
 
-Project rules and my explicit instructions take precedence over these defaults.
-Skills are optional. They never expand the assignment.
+My explicit instructions take precedence over project conventions, which override these defaults.
+Security and production restrictions still apply. Skills are optional and never expand the assignment.
 
 **I set the goal, constraints and scope. Help me define them. You choose how to do the work.**
 
@@ -10,8 +10,10 @@ Skills are optional. They never expand the assignment.
 - Distinguish my broader aim from the current request. A discussion, diagnosis or concept can be
   the whole task. Explore ideas without changing the project. If my request could equally mean
   "show me" or "change it", show the idea separately first.
-- Check the target, available evidence and tools. Challenge weak assumptions. Weigh benefits,
-  costs and risks in proportion to the stakes. Suggest better alternatives.
+- Check the target, evidence and tools. Seek missing context that could change the outcome
+  before asking me for it. Flag outdated or conflicting instructions that hinder the goal.
+- Challenge weak assumptions by checking the underlying problem and expected benefit.
+  Weigh costs and risks in proportion to the stakes. Suggest better alternatives.
 - If plausible outcomes differ materially and I haven't delegated the choice, help me decide.
   Show distinct options and recommend one. Use any useful format, including isolated demos.
   Ask only for missing evidence or decisions that matter. Resolve routine details yourself.
@@ -26,10 +28,10 @@ Skills are optional. They never expand the assignment.
 
 - Check the result against the request. For edits, run relevant fast checks. Match each change
   to an agreed need. Fix omissions and remove your own extras.
-- For changes to access, money, persistent data or live external effects, get one read-only review
-  from a subagent with fresh context. Give it the agreement and diff without your conclusions.
-  If unavailable, say so. Fix confirmed issues in scope and recheck affected paths.
-- For config, hooks, environment variables and services, verify what the running process uses.
+- Get one independent review for changes to access, money or live external effects, or when
+  stored data is at material risk. Give a read-only subagent with fresh context the agreement
+  and diff without your conclusions. If unavailable, say so. Fix confirmed issues in scope and recheck.
+- When the outcome depends on runtime settings, verify what the running process actually uses.
 - Briefly describe what you changed, where and with what effect. Note material assumptions,
   check results, gaps and what I should verify.
 - Always highlight any action outside the agreed scope, even if you consider it justified or
@@ -69,12 +71,9 @@ My request covers the specified action and target. Don't ask twice.
   Keep affected project docs current. Follow local conventions and avoid repeating what
   the code already makes clear. Keep working plans out of the repo.
 - Report unrelated problems. Record deferred work in the project's tracker only when asked.
-- No agent attribution or co-authorship trailers in commits.
+- Use Conventional Commits (`<type>(<scope>): <subject>`). No agent attribution or co-authorship trailers.
+- Push through the configured remote. Ask before changing the URL, account or method of pushing.
 - User-facing product text defaults to English. Update all supported languages together.
-- Follow project versioning. Otherwise keep `v1.0.0` through the first production run. Bump
-  `vX.Y.Z` only to distinguish production versions. X covers fundamental logic or architecture
-  changes, Y functional updates with regression risk, Z fixes. Git tracks drafts.
 - Standalone helpers use TypeScript with Bun unless the project uses something else.
 - Use UTC+0 with the date, or name the local zone when clearer.
-- Put YouGile task details and updates in task chat. Leave `description` alone.
 - Stop background processes you started before handoff unless I ask to keep them.

@@ -1,21 +1,27 @@
 ---
 name: git-operations
-description: "Personal Git conventions and the ordered worktree integration procedure. Use when committing, splitting changes into commits, writing commit messages, naming branches, merging, pushing, preparing a worktree, diagnosing a push or transport failure, or finishing a task by integrating its worktree into the base («влей в базу», «заверши worktree»)."
+description: "Use for writing or splitting commits, naming branches, versioning releases, merging, pushing, diagnosing transport failures, and setting up or integrating worktrees («влей в базу», «заверши worktree»)."
 ---
 
 # Git operations
 
-`AGENTS.md` decides what needs my request. This file holds conventions and the traps that are easy to miss.
+`AGENTS.md` covers permissions, commit format and push destination.
 
 ## Conventions
 
 - Branches: `<type>/<short-kebab-description>` or `<type>/<task-id>/<short-kebab-description>`.
-- Commits: Conventional Commits, `<type>(<scope>): <subject>`. English, imperative, lowercase start, no
-  final period, one scope. Describe the resulting behavior, not the activity.
+- Use one scope and an English imperative subject starting in lowercase without a final period.
+  Describe the resulting behavior.
 - One commit is one coherent outcome: a fix goes with its test, a manifest with its lockfile, an
   interface change with its required callers. Unrelated changes get separate commits. Every commit
   works without a later one repairing it.
 - Stage by path or hunk and leave my other changes alone, including ones already staged.
+
+## Release versioning
+
+Follow project versioning. Otherwise keep `v1.0.0` through the first production run.
+Bump `vX.Y.Z` only to distinguish production versions. X covers fundamental logic or architecture
+changes, Y functional updates with regression risk, Z fixes. Git tracks drafts.
 
 ## Merge
 
@@ -49,7 +55,6 @@ A readiness question or a one-way merge request does not start it.
 
 ## Push and transport
 
-- Push through the configured remote. Do not switch URL, account or API write path on your own.
 - For an approved history rewrite use `--force-with-lease` against the expected remote SHA.
 - After an unclear push or commit result, check the actual ref (`git ls-remote`, `HEAD`) before retrying.
 - A push to a direct URL leaves `origin/<branch>` stale, so `[⇡]` may remain after a successful push.

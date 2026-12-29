@@ -27,14 +27,14 @@ For frontend acceptance, capture the baseline before editing or attach ui-eviden
 
 ## Skills and repository map
 
-The packages under [skills/](skills/) hold what a capable agent would not know or do by default: personal conventions, bundled tools and easily missed traps. The manual visual review capability is documented above.
+Keep a rule when it materially affects the result and an agent cannot reliably infer it. Revisit rules as agents improve. The optional packages under [skills/](skills/) cover task-specific conventions, tools and easily missed pitfalls.
 
 | Area | Sources |
 | --- | --- |
 | Delivery | [Feature brief](skills/feature-brief/SKILL.md), [Git operations](skills/git-operations/SKILL.md), [project onboarding](skills/project-onboarding/SKILL.md) |
 | Verification | [Feature closeout](skills/feature-closeout/SKILL.md), [testing evidence](skills/testing-evidence/SKILL.md), [adversarial review](skills/adversarial-review/SKILL.md) |
 | Records | [Kaneo](skills/kaneo-task-workflow/SKILL.md) |
-| Tools and reference | [Markdown preview](skills/markdown-preview/SKILL.md), [Chrome DevTools CLI](skills/chrome-devtools-cli/SKILL.md) |
+| Tools and reference | [Interactive answers](skills/interactive-answer/SKILL.md), [Markdown preview](skills/markdown-preview/SKILL.md), [Chrome DevTools CLI](skills/chrome-devtools-cli/SKILL.md) |
 | Writing and design | [Prose editing](skills/humanize/SKILL.md), [Cododel post covers](skills/cododel-post-covers/SKILL.md), [liquid glass for the web](skills/liquid-glass-web/SKILL.md) |
 | Media | [Media production](skills/media-production/SKILL.md) · [Setup, sources and acceptance checks](docs/media-production.md) |
 | Other resources | [macOS code intelligence manifest](capabilities/code-intelligence/manifest.json), [inactive Wiki skills](.disabled_skills/) |
